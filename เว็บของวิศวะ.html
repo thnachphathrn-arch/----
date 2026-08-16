@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EngCareer - คู่มืออาชีพเด็กวิศวะ (วิสัยทัศน์ 2026-2035)</title>
+    
+    <!-- Fonts: Kanit for Headings, Prompt for Body readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        heading: ['Kanit', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#2563EB',
+                        secondary: '#F59E0B',
+                        dark: '#0B1120',
+                        darker: '#060B14'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        h1, h2, h3, h4, h5, h6, .font-heading { font-family: 'Kanit', sans-serif; }
+        body { background-color: #F8FAFC; overflow-x: hidden; }
+        
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .branch-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .branch-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 30px -5px rgba(0, 0, 0, 0.1), 0 15px 15px -5px rgba(0, 0, 0, 0.04);
+        }
+        .branch-card.active {
+            background: linear-gradient(145deg, #ffffff, #EFF6FF);
+            box-shadow: inset 0 0 0 2px #2563EB, 0 10px 20px -5px rgba(37, 99, 235, 0.2);
+        }
+
+        .tab-btn, .sub-tab-btn { position: relative; transition: all 0.3s ease; }
+        .tab-btn::after, .sub-tab-btn::after {
+            content: ''; position: absolute; bottom: -2px; left: 0; width: 0%; height: 2px; background-color: #2563EB; transition: width 0.3s ease;
+        }
+        .tab-btn.active, .sub-tab-btn.active { color: #2563EB; font-weight: 600; }
+        .tab-btn.active::after, .sub-tab-btn.active::after { width: 100%; }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .typing-cursor::after { content: '|'; animation: blink 1s step-end infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .hide-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== Dashboard / Sidebar App Shell ===== */
+        .hidden { display: none !important; }
+        .app-shell { display: flex; min-height: 100vh; background-color: #F8FAFC; }
+
+        #sidebar {
+            width: 288px;
+            flex-shrink: 0;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            overflow-y: auto;
+            background: #0B1120;
+            border-right: 1px solid rgba(255,255,255,0.06);
+        }
+        #sidebar::-webkit-scrollbar { width: 6px; }
+        #sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 10px; }
+
+        .side-link {
+            display: flex; align-items: center; gap: 0.75rem;
+            padding: 0.65rem 0.9rem; border-radius: 0.75rem;
+            color: #94A3B8; font-weight: 500; font-size: 0.875rem;
+            transition: all 0.2s ease; cursor: pointer; width: 100%; text-align: left;
+            border: 1px solid transparent;
+        }
+        .side-link:hover { background: rgba(255,255,255,0.05); color: #E2E8F0; }
+        .side-link.active { background: rgba(37,99,235,0.15); color: #ffffff; border-color: rgba(37,99,235,0.4); }
+        .side-link.active .side-icon { color: #60A5FA; }
+        .side-icon { font-size: 1.15rem; flex-shrink: 0; }
+
+        .side-branch-link {
+            display: flex; align-items: center; gap: 0.6rem;
+            padding: 0.45rem 0.75rem; border-radius: 0.6rem;
+            color: #64748B; font-size: 0.78rem; font-weight: 500;
+            transition: all 0.2s ease; cursor: pointer; width: 100%; text-align: left;
+        }
+        .side-branch-link:hover { background: rgba(255,255,255,0.05); color: #CBD5E1; }
+        .side-branch-link.active-branch { background: rgba(255,255,255,0.08); color: #ffffff; }
+
+        #sidebarOverlay {
+            position: fixed; inset: 0; background: rgba(2,6,23,0.6);
+            z-index: 40; backdrop-filter: blur(2px);
+        }
+
+        #mainContent { flex: 1; min-width: 0; }
+        #mobileTopbar { position: sticky; top: 0; z-index: 30; }
+
+        .view-panel { display: none; }
+        .view-panel.active-view {
+            display: block;
+            animation: viewFadeIn 0.45s ease;
+        }
+        @keyframes viewFadeIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .reveal { opacity: 1 !important; transform: none !important; }
+
+        .sub-card-hover {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .sub-card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border-color: #3b82f6;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-primary selection:text-white">
+
+    <div class="app-shell">
+        <!-- Sidebar -->
+        <aside id="sidebar" aria-label="เมนูหลัก">
+            <div class="p-5 flex items-center justify-between border-b border-white/5">
+                <div class="flex items-center gap-2 cursor-pointer" onclick="showView('home')">
+                    <i class="ph-fill ph-cpu text-2xl text-primary drop-shadow-md"></i>
+                    <span class="font-bold text-lg tracking-tight text-white font-heading">Eng<span class="text-primary">Career</span></span>
+                </div>
+                <button id="sidebarClose" class="lg:hidden text-slate-400 hover:text-white text-xl" aria-label="ปิดเมนู">
+                    <i class="ph-bold ph-x"></i>
+                </button>
+            </div>
+
+            <nav class="p-4 flex flex-col gap-1" role="navigation">
+                <button class="side-link" data-view="home" onclick="showView('home')">
+                    <i class="ph-fill ph-house side-icon"></i> หน้าแรก
+                </button>
+                <button class="side-link" data-view="dna" onclick="showView('dna')">
+                    <i class="ph-duotone ph-atom side-icon"></i> ดีเอ็นเอวิศวกร
+                </button>
+                <button class="side-link" data-view="matrix" onclick="showView('matrix')">
+                    <i class="ph-duotone ph-compass side-icon"></i> ค้นหาสายที่ใช่
+                </button>
+                <button class="side-link" data-view="compare" onclick="showView('compare')">
+                    <i class="ph-fill ph-chart-bar side-icon"></i> เปรียบเทียบ 8 สาขา
+                </button>
+
+                <button class="side-link" data-view="explore" onclick="showView('explore')">
+                    <i class="ph-duotone ph-graduation-cap side-icon"></i> เจาะลึก 8 สาขาหลัก
+                </button>
+                <div id="sidebarBranchList" class="flex flex-col gap-0.5 ml-4 pl-3 border-l border-white/5 mb-1">
+                    <!-- Injected via JS -->
+                </div>
+
+                <button class="side-link" data-view="ai-impact" onclick="showView('ai-impact')">
+                    <i class="ph-fill ph-robot side-icon"></i> ผลกระทบจาก AI
+                </button>
+                <button class="side-link" data-view="advice" onclick="showView('advice')">
+                    <i class="ph-fill ph-backpack side-icon"></i> การเตรียมตัวรวม
+                </button>
+                <button class="side-link" data-view="credit" onclick="showView('credit')">
+                    <i class="ph-fill ph-identification-card side-icon"></i> ส่งงาน
+                </button>
+            </nav>
+        </aside>
+
+        <div id="sidebarOverlay" class="hidden"></div>
+
+        <!-- Main content -->
+        <div id="mainContent">
+            <div id="mobileTopbar" class="lg:hidden glass-nav flex items-center justify-between px-4 h-16">
+                <button id="sidebarOpen" class="text-slate-700 text-2xl" aria-label="เปิดเมนู">
+                    <i class="ph-bold ph-list"></i>
+                </button>
+                <div class="flex items-center gap-2">
+                    <i class="ph-fill ph-cpu text-2xl text-primary"></i>
+                    <span class="font-bold text-lg tracking-tight text-slate-800 font-heading">Eng<span class="text-primary">Career</span></span>
+                </div>
+                <span class="w-8"></span>
+            </div>
+
+            <main>
+                <!-- หน้าแรก -->
+                <div id="view-home" class="view-panel" data-view-panel="home">
+                    <div class="relative bg-dark overflow-hidden pt-16">
+                        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+                            <div class="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-blue-600/20 blur-[120px]"></div>
+                            <div class="absolute top-[60%] -right-[10%] w-[40%] h-[40%] rounded-full bg-emerald-600/20 blur-[100px]"></div>
+                        </div>
+
+                        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 flex flex-col items-center text-center z-10">
+                            <span class="px-5 py-2 rounded-full bg-white/5 text-blue-300 font-semibold text-sm mb-6 border border-blue-500/30 inline-flex items-center gap-2 backdrop-blur-sm shadow-lg shadow-blue-900/20">
+                                <i class="ph-fill ph-rocket-launch text-blue-400"></i> วิสัยทัศน์ 2026 - 2035
+                            </span>
+                            <h1 class="text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-6 leading-tight tracking-tight font-heading">
+                                วิศวกรรมศาสตร์... <br class="md:hidden"> 
+                                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-teal-300 to-emerald-400 typing-cursor" id="typingText"></span>
+                            </h1>
+                            <p class="mt-4 text-lg md:text-xl text-slate-300 max-w-3xl mx-auto mb-10 font-light leading-relaxed">
+                                "ไม่ใช่แค่วิทยาศาสตร์ประยุกต์ แต่คือกระบวนการเปลี่ยนจินตนาการและทฤษฎี ให้กลายเป็นนวัตกรรมที่แก้ปัญหาโลกแห่งความจริง ภายใต้ข้อจำกัดทางทรัพยากร"
+                            </p>
+                            <div class="flex flex-wrap justify-center gap-4">
+                                <a href="#" onclick="showView('dna'); return false;" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold px-8 py-4 rounded-full transition-all duration-300 flex items-center gap-3">
+                                    อ่านปฐมบทวิศวกร <i class="ph-bold ph-book-open"></i>
+                                </a>
+                                <a href="#" onclick="showView('explore'); return false;" class="group bg-primary hover:bg-blue-600 text-white font-semibold px-8 py-4 rounded-full transition-all duration-300 shadow-[0_0_20px_rgba(37,99,235,0.4)] flex items-center gap-3">
+                                    เจาะลึก 8 สาขา <i class="ph-bold ph-arrow-down group-hover:animate-bounce"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-0 w-full h-32 bg-gradient-to-t from-slate-50 to-transparent"></div>
+                    </div>
+                </div>
+
+                <!-- ดีเอ็นเอวิศวกร -->
+                <div id="view-dna" class="view-panel" data-view-panel="dna">
+                    <section id="dna" class="py-20 bg-slate-50 border-b border-slate-200">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="text-center mb-16 reveal">
+                                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4 font-heading">วิศวกรทรงหวี (The Comb-Shaped Engineer)</h2>
+                                <p class="text-slate-500 max-w-3xl mx-auto text-lg">หมดยุคของการรู้แค่ลึก (I-Shape) โลกปัจจุบันและอนาคตต้องการวิศวกรที่มีความเชี่ยวชาญเชิงลึกหลายด้าน เพราะ AI คำนวณเร็วกว่ามนุษย์ แต่วิศวกรคือผู้ออกแบบและตัดสินใจ</p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+                                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100"><div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-3xl mb-6"><i class="ph-duotone ph-atom"></i></div><h3 class="text-xl font-bold text-slate-800 mb-3 font-heading">ทักษะวิศวกรรมเฉพาะทาง (Core Skills)</h3><p class="text-slate-600 text-sm mb-4">ศาสตร์เฉพาะทางที่เป็นรากฐาน</p><ul class="space-y-3 text-sm text-slate-700"><li class="flex gap-2 items-start"><i class="ph-bold ph-check text-blue-500 mt-0.5"></i> ฟิสิกส์ เคมี ชีววิทยาขั้นสูง</li><li class="flex gap-2 items-start"><i class="ph-bold ph-check text-blue-500 mt-0.5"></i> คณิตศาสตร์ (แคลคูลัส, พีชคณิตเชิงเส้น)</li></ul></div>
+                                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100"><div class="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center text-3xl mb-6"><i class="ph-duotone ph-code"></i></div><h3 class="text-xl font-bold text-slate-800 mb-3 font-heading">ทักษะคอมพิวเตอร์และข้อมูล</h3><p class="text-slate-600 text-sm mb-4">เครื่องมือยุคดิจิทัลที่ทุกคนต้องมี</p><ul class="space-y-3 text-sm text-slate-700"><li class="flex gap-2 items-start"><i class="ph-bold ph-check text-emerald-500 mt-0.5"></i> <strong>การเขียนโปรแกรม:</strong> ภาษาที่ 3 (Python, C++, Rust)</li><li class="flex gap-2 items-start"><i class="ph-bold ph-check text-emerald-500 mt-0.5"></i> <strong>การวิเคราะห์ข้อมูล:</strong> SQL, Power BI</li></ul></div>
+                                <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100"><div class="w-14 h-14 bg-orange-50 text-orange-600 rounded-2xl flex items-center justify-center text-3xl mb-6"><i class="ph-duotone ph-users-three"></i></div><h3 class="text-xl font-bold text-slate-800 mb-3 font-heading">ทักษะทางสังคมและการปรับตัว</h3><p class="text-slate-600 text-sm mb-4">ทักษะมนุษย์ที่ AI แทนที่ไม่ได้</p><ul class="space-y-3 text-sm text-slate-700"><li class="flex gap-2 items-start"><i class="ph-bold ph-check text-orange-500 mt-0.5"></i> <strong>การแก้ปัญหาที่ซับซ้อน:</strong> แก้ปัญหาที่ไม่มีในตำรา</li><li class="flex gap-2 items-start"><i class="ph-bold ph-check text-orange-500 mt-0.5"></i> <strong>จรรยาบรรณ & ESG:</strong> ความยั่งยืนและสิ่งแวดล้อม</li></ul></div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <!-- Matrix -->
+                <div id="view-matrix" class="view-panel" data-view-panel="matrix">
+                    <section id="matrix" class="py-16 bg-white">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+                            <div class="bg-dark rounded-[2.5rem] p-8 md:p-12 relative overflow-hidden shadow-2xl">
+                                <h3 class="text-2xl md:text-3xl font-bold text-white mb-8 font-heading relative z-10 flex items-center gap-3"><i class="ph-duotone ph-compass text-secondary"></i> ตารางช่วยตัดสินใจ: คุณเหมาะกับสายไหน?</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 relative z-10">
+                                    <div class="bg-white/10 backdrop-blur-sm border border-white/10 p-5 rounded-2xl"><h4 class="text-white font-bold mb-2 flex items-center gap-2"><i class="ph-fill ph-hammer text-orange-400"></i> นักสร้าง/ประดิษฐ์</h4><p class="text-slate-300 text-sm mb-3">ชอบของจริง สเกลใหญ่ จับต้องได้</p><div class="flex gap-2"><span class="px-2 py-1 rounded bg-orange-500/20 text-orange-300 text-xs font-semibold">โยธา</span> <span class="px-2 py-1 rounded bg-slate-500/20 text-slate-300 text-xs font-semibold">เครื่องกล</span> <span class="px-2 py-1 rounded bg-yellow-500/20 text-yellow-300 text-xs font-semibold">ไฟฟ้ากำลัง</span></div></div>
+                                    <div class="bg-white/10 backdrop-blur-sm border border-white/10 p-5 rounded-2xl"><h4 class="text-white font-bold mb-2 flex items-center gap-2"><i class="ph-fill ph-code text-blue-400"></i> นักตรรกะ/ดิจิทัล</h4><p class="text-slate-300 text-sm mb-3">อยู่หน้าคอม โลกส่วนตัวสูง คิดเป็นระบบ</p><div class="flex gap-2"><span class="px-2 py-1 rounded bg-blue-500/20 text-blue-300 text-xs font-semibold">คอมพิวเตอร์</span></div></div>
+                                    <div class="bg-white/10 backdrop-blur-sm border border-white/10 p-5 rounded-2xl"><h4 class="text-white font-bold mb-2 flex items-center gap-2"><i class="ph-fill ph-chart-line-up text-purple-400"></i> นักบริหารจัดการ</h4><p class="text-slate-300 text-sm mb-3">ชอบคุยกับคน ดูกราฟกำไร จัดระเบียบระบบ</p><div class="flex gap-2"><span class="px-2 py-1 rounded bg-purple-500/20 text-purple-300 text-xs font-semibold">อุตสาหการ (IE)</span></div></div>
+                                    <div class="bg-white/10 backdrop-blur-sm border border-white/10 p-5 rounded-2xl"><h4 class="text-white font-bold mb-2 flex items-center gap-2"><i class="ph-fill ph-robot text-rose-400"></i> นักบูรณาการล้ำยุค</h4><p class="text-slate-300 text-sm mb-3">ชอบไฮเทค หุ่นยนต์ ระบบอัตโนมัติ</p><div class="flex gap-2"><span class="px-2 py-1 rounded bg-rose-500/20 text-rose-300 text-xs font-semibold">เมคคาทรอนิกส์</span></div></div>
+                                    <div class="bg-white/10 backdrop-blur-sm border border-white/10 p-5 rounded-2xl md:col-span-2 lg:col-span-1"><h4 class="text-white font-bold mb-2 flex items-center gap-2"><i class="ph-fill ph-flask text-emerald-400"></i> นักวิทยาศาสตร์ประยุกต์</h4><p class="text-slate-300 text-sm mb-3">ชอบเคมี ชีวะ และกระบวนการผลิต</p><div class="flex gap-2"><span class="px-2 py-1 rounded bg-emerald-500/20 text-emerald-300 text-xs font-semibold">เคมี</span> <span class="px-2 py-1 rounded bg-teal-500/20 text-teal-300 text-xs font-semibold">สิ่งแวดล้อม</span></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <!-- Compare -->
+                <div id="view-compare" class="view-panel" data-view-panel="compare">
+                    <section id="compare" class="py-20 bg-slate-50 border-b border-slate-200">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+                            <div class="text-center mb-12"><h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4 font-heading">เปรียบเทียบทั้ง 8 สาขา</h2></div>
+                            <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm bg-white">
+                                <table class="w-full text-sm text-left min-w-[720px]">
+                                    <thead><tr class="bg-slate-800 text-white font-heading"><th class="px-5 py-4">สาขา</th><th class="px-5 py-4 text-center">คณิตศาสตร์</th><th class="px-5 py-4 text-center">ฟิสิกส์</th><th class="px-5 py-4 text-center">การเขียนโค้ด (Coding)</th><th class="px-5 py-4 text-center">เงินเดือนเฉลี่ยเริ่มต้น</th><th class="px-5 py-4 text-center">ความยากรวม</th></tr></thead>
+                                    <tbody id="compareTableBody" class="divide-y divide-slate-100"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Explore (เจาะลึก) -->
+                <div id="view-explore" class="view-panel" data-view-panel="explore">
+                    <main id="explore" class="py-24 bg-slate-50">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="text-center mb-16 reveal">
+                                <h2 class="text-3xl md:text-5xl font-bold text-dark mb-4 tracking-tight font-heading">เจาะลึก 8 เสาหลักวิศวกรรม</h2>
+                                <p class="text-slate-500 max-w-2xl mx-auto text-lg">อัปเดตข้อมูลและสายอาชีพสำหรับทศวรรษใหม่ (คลิกที่สาขาเพื่อดูข้อมูลเชิงลึก)</p>
+                            </div>
+
+                            <!-- Branch Grid -->
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-16 reveal" id="branchGrid">
+                                <!-- Injected via JS -->
+                            </div>
+
+                            <!-- Detail Tabs Section -->
+                            <div id="detailSection" class="hidden transition-all duration-500 opacity-0 transform translate-y-10 reveal">
+                                <div class="bg-white rounded-[2rem] shadow-xl shadow-slate-200/50 border border-slate-200 overflow-hidden relative">
+                                    <div class="absolute top-0 right-0 w-64 h-64 bg-slate-50 rounded-bl-full -z-10"></div>
+
+                                    <!-- Header -->
+                                    <div class="px-6 py-8 md:px-10 flex flex-col md:flex-row items-center justify-between gap-6 border-b border-slate-100 bg-white/80 backdrop-blur-md">
+                                        <div class="flex items-center gap-5 w-full md:w-auto">
+                                            <div id="detailIcon" class="w-24 h-24 rounded-[1.25rem] flex items-center justify-center text-5xl shrink-0 shadow-lg transition-all duration-300"></div>
+                                            <div>
+                                                <h3 id="detailTitle" class="text-3xl md:text-4xl font-bold text-slate-800 mb-2 font-heading"></h3>
+                                                <p id="detailQuote" class="text-slate-600 font-medium text-sm italic mb-1"></p>
+                                                <p id="detailSubtitle" class="text-slate-400 text-xs uppercase tracking-widest font-semibold"></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Tabs Nav -->
+                                    <div class="flex overflow-x-auto hide-scrollbar border-b border-slate-100 px-6 md:px-10 bg-slate-50/50" role="tablist">
+                                        <button id="tabbtn-overview" class="tab-btn active px-6 py-4 text-slate-600 font-semibold whitespace-nowrap hover:text-primary focus:outline-none" data-tab="overview" role="tab">
+                                            <div class="flex items-center gap-2"><i class="ph-duotone ph-binoculars text-xl"></i> ภาพรวมสาขา</div>
+                                        </button>
+                                        <button id="tabbtn-roadmap" class="tab-btn px-6 py-4 text-slate-600 font-semibold whitespace-nowrap hover:text-primary focus:outline-none" data-tab="roadmap" role="tab">
+                                            <div class="flex items-center gap-2"><i class="ph-duotone ph-map-trifold text-xl"></i> เส้นทางเรียน</div>
+                                        </button>
+                                        <button id="tabbtn-prep" class="tab-btn px-6 py-4 text-slate-600 font-semibold whitespace-nowrap hover:text-primary focus:outline-none" data-tab="prep" role="tab">
+                                            <div class="flex items-center gap-2"><i class="ph-duotone ph-barbell text-xl"></i> การเตรียมตัว</div>
+                                        </button>
+                                        <button id="tabbtn-career" class="tab-btn px-6 py-4 text-slate-600 font-semibold whitespace-nowrap hover:text-primary focus:outline-none" data-tab="career" role="tab">
+                                            <div class="flex items-center gap-2"><i class="ph-duotone ph-briefcase text-xl"></i> อาชีพ & งาน</div>
+                                        </button>
+                                        <button id="tabbtn-tech" class="tab-btn px-6 py-4 text-slate-600 font-semibold whitespace-nowrap hover:text-primary focus:outline-none" data-tab="tech" role="tab">
+                                            <div class="flex items-center gap-2"><i class="ph-duotone ph-wrench text-xl"></i> เครื่องมือ & กว.</div>
+                                        </button>
+                                        <button id="tabbtn-salary" class="tab-btn px-6 py-4 text-slate-600 font-semibold whitespace-nowrap hover:text-primary focus:outline-none" data-tab="salary" role="tab">
+                                            <div class="flex items-center gap-2"><i class="ph-duotone ph-coins text-xl"></i> เงินเดือน</div>
+                                        </button>
+                                        <button id="tabbtn-skills" class="tab-btn px-6 py-4 text-slate-600 font-semibold whitespace-nowrap hover:text-primary focus:outline-none" data-tab="skills" role="tab">
+                                            <div class="flex items-center gap-2"><i class="ph-duotone ph-tree-structure text-xl"></i> ทักษะ & TCAS</div>
+                                        </button>
+                                        <button id="tabbtn-portfolio" class="tab-btn px-6 py-4 text-slate-600 font-semibold whitespace-nowrap hover:text-primary focus:outline-none" data-tab="portfolio" role="tab">
+                                            <div class="flex items-center gap-2"><i class="ph-duotone ph-folder-star text-xl"></i> พอร์ตฟอลิโอ</div>
+                                        </button>
+                                        <button id="tabbtn-future" class="tab-btn px-6 py-4 text-slate-600 font-semibold whitespace-nowrap hover:text-primary focus:outline-none" data-tab="future" role="tab">
+                                            <div class="flex items-center gap-2"><i class="ph-duotone ph-rocket text-xl"></i> อนาคต & AI</div>
+                                        </button>
+                                    </div>
+
+                                    <!-- Tab Contents -->
+                                    <div class="p-6 md:p-10 min-h-[400px] relative">
+                                        
+                                        <!-- Tab 1: Overview -->
+                                        <div id="tab-overview" class="tab-content animate-[fadeIn_0.5s_ease-out]" role="tabpanel">
+                                            <h4 class="text-xl font-bold text-slate-800 mb-6 font-heading flex items-center gap-2">
+                                                <i class="ph-fill ph-circles-three text-primary"></i> สาขาย่อยเชิงลึก (คลิกเพื่อดูข้อมูลเฉพาะสาย)
+                                            </h4>
+                                            <div id="detailCareers" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8"></div>
+                                        </div>
+
+                                        <!-- Tab 2: Roadmap -->
+                                        <div id="tab-roadmap" class="tab-content hidden animate-[fadeIn_0.5s_ease-out]" role="tabpanel">
+                                            <div class="text-center mb-8">
+                                                <h4 class="text-2xl font-bold text-slate-800 mb-2 font-heading">Roadmap เส้นทางสู่วิศวกร</h4>
+                                            </div>
+                                            <div class="mb-10">
+                                                <h5 class="text-lg font-bold text-slate-800 mb-6 font-heading flex items-center gap-2">
+                                                    <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-sm"><i class="ph-fill ph-student"></i></span>
+                                                    เส้นทางการเรียน: ม.4 ถึง ปี 4
+                                                </h5>
+                                                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3" id="detailRoadmapGrid"></div>
+                                            </div>
+                                            <div>
+                                                <h5 class="text-lg font-bold text-slate-800 mb-6 font-heading flex items-center gap-2">
+                                                    <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center text-sm"><i class="ph-fill ph-trend-up"></i></span>
+                                                    เส้นทางการเติบโตหลังเรียนจบ (Career Path)
+                                                </h5>
+                                                <div id="detailCareerPath" class="flex flex-col gap-2 pl-4"></div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Tab: Preparation -->
+                                        <div id="tab-prep" class="tab-content hidden animate-[fadeIn_0.5s_ease-out]" role="tabpanel">
+                                            <div class="bg-indigo-50 border border-indigo-100 p-8 rounded-[2rem]">
+                                                <h4 class="text-2xl font-bold text-indigo-900 mb-4 font-heading flex items-center gap-3">
+                                                    <i class="ph-fill ph-barbell text-indigo-600 text-3xl"></i> การเตรียมตัวเฉพาะสาขานี้ (ตั้งแต่มัธยม)
+                                                </h4>
+                                                <p class="text-indigo-700 mb-6 text-sm">รู้ก่อนได้เปรียบ! ทักษะเฉพาะทางที่ควรเริ่มฝึกฝนตั้งแต่เนิ่นๆ เพื่อให้เข้าเรียนต่อและจบไปเป็นที่ต้องการของตลาด</p>
+                                                <ul id="detailPrep" class="space-y-4 bg-white p-6 rounded-2xl shadow-sm border border-indigo-50/50"></ul>
+                                            </div>
+                                        </div>
+
+                                        <!-- Tab 3: Career -->
+                                        <div id="tab-career" class="tab-content hidden animate-[fadeIn_0.5s_ease-out]" role="tabpanel">
+                                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+                                                <div>
+                                                    <h4 class="text-xl font-bold text-slate-800 mb-6 font-heading flex items-center gap-2"><i class="ph-fill ph-identification-card text-primary"></i> ตำแหน่งงาน</h4>
+                                                    <ul id="detailCareerRoles" class="space-y-3"></ul>
+                                                </div>
+                                                <div>
+                                                    <h4 class="text-xl font-bold text-slate-800 mb-6 font-heading flex items-center gap-2"><i class="ph-fill ph-buildings text-primary"></i> แหล่งงาน</h4>
+                                                    <ul id="detailWorkplaces" class="space-y-3"></ul>
+                                                </div>
+                                            </div>
+                                            <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-6">
+                                                <h4 class="text-xl font-bold text-slate-800 mb-4 font-heading flex items-center gap-2"><i class="ph-fill ph-graduation-cap text-indigo-600"></i> แนวทางการศึกษาต่อ</h4>
+                                                <ul id="detailFurtherStudy" class="space-y-3 pl-2"></ul>
+                                            </div>
+                                        </div>
+
+                                        <!-- Tab 4: Tech & License -->
+                                        <div id="tab-tech" class="tab-content hidden animate-[fadeIn_0.5s_ease-out]" role="tabpanel">
+                                            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                                                <div class="lg:col-span-2">
+                                                    <h4 class="text-xl font-bold text-slate-800 mb-6 font-heading flex items-center gap-2"><i class="ph-fill ph-code-block text-primary"></i> เครื่องมือ (Tech Stack)</h4>
+                                                    <div id="detailTech" class="space-y-4"></div>
+                                                </div>
+                                                <div>
+                                                    <h4 class="text-xl font-bold text-slate-800 mb-6 font-heading flex items-center gap-2"><i class="ph-fill ph-seal-check text-secondary"></i> ใบ กว.</h4>
+                                                    <div class="bg-orange-50 border border-orange-200 rounded-2xl p-6 relative">
+                                                        <p id="detailLicense" class="text-orange-800 leading-relaxed text-sm relative z-10"></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Tab 5: Salary Matrix -->
+                                        <div id="tab-salary" class="tab-content hidden animate-[fadeIn_0.5s_ease-out]" role="tabpanel">
+                                            <h4 class="text-xl font-bold text-slate-800 mb-6 font-heading flex items-center gap-2"><i class="ph-fill ph-coins text-emerald-500"></i> โครงสร้างเงินเดือนโดยเฉลี่ย</h4>
+                                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                                                <div class="bg-white border border-slate-200 rounded-2xl p-5 hover:border-blue-300 transition-colors">
+                                                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">ระดับเริ่มต้น</p>
+                                                    <p id="salJunior" class="text-2xl font-bold text-blue-600"></p>
+                                                </div>
+                                                <div class="bg-white border border-slate-200 rounded-2xl p-5 hover:border-indigo-300 transition-colors">
+                                                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">ระดับอาวุโส</p>
+                                                    <p id="salSenior" class="text-2xl font-bold text-indigo-600"></p>
+                                                </div>
+                                                <div class="bg-white border border-slate-200 rounded-2xl p-5 hover:border-purple-300 transition-colors">
+                                                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">ระดับจัดการ</p>
+                                                    <p id="salManager" class="text-2xl font-bold text-purple-600"></p>
+                                                </div>
+                                            </div>
+                                            <div class="bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 rounded-2xl p-6 flex items-center gap-6">
+                                                <div>
+                                                    <h5 class="font-bold text-emerald-800 text-lg mb-1 font-heading">กลุ่มงานที่มีรายได้สูงสุด (Top Tier)</h5>
+                                                    <p id="salTopTier" class="text-emerald-700/80 text-sm leading-relaxed"></p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Tab 6: Skill Tree & TCAS -->
+                                        <div id="tab-skills" class="tab-content hidden animate-[fadeIn_0.5s_ease-out]" role="tabpanel">
+                                            <h4 class="text-xl font-bold text-slate-800 mb-6 font-heading flex items-center gap-2"><i class="ph-fill ph-tree-structure text-primary"></i> แผนผังทักษะ (Skill Tree)</h4>
+                                            <div id="detailSkillTree" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10"></div>
+                                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                                <div><h4 class="text-xl font-bold text-slate-800 mb-6 font-heading flex items-center gap-2"><i class="ph-fill ph-bank text-secondary"></i> มหาวิทยาลัย</h4><div id="detailUniversities" class="flex flex-wrap gap-2 mb-8"></div></div>
+                                                <div><h4 class="text-xl font-bold text-slate-800 mb-6 font-heading flex items-center gap-2"><i class="ph-fill ph-exam text-secondary"></i> การสอบ (TCAS)</h4><div id="detailTcas" class="flex flex-wrap gap-2"></div></div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Tab 7: Portfolio -->
+                                        <div id="tab-portfolio" class="tab-content hidden animate-[fadeIn_0.5s_ease-out]" role="tabpanel">
+                                            <div class="bg-blue-50 border border-blue-100 p-8 rounded-[2rem]">
+                                                <h4 class="text-2xl font-bold text-blue-900 mb-6 font-heading flex items-center gap-3"><i class="ph-fill ph-folder-star text-blue-600 text-3xl"></i> แนวทางการทำแฟ้มสะสมผลงาน (Portfolio)</h4>
+                                                <ul id="detailPortfolio" class="space-y-4 bg-white p-6 rounded-2xl shadow-sm border border-blue-50/50"></ul>
+                                            </div>
+                                        </div>
+
+                                        <!-- Tab 8: Future & AI Impact -->
+                                        <div id="tab-future" class="tab-content hidden animate-[fadeIn_0.5s_ease-out]" role="tabpanel">
+                                            <div class="bg-gradient-to-r from-slate-900 to-slate-800 rounded-[2rem] p-8 md:p-10 relative overflow-hidden shadow-lg border border-slate-700 mb-8">
+                                                <h4 class="text-2xl text-white font-bold mb-4 flex items-center gap-3 font-heading relative z-10"><i class="ph-fill ph-lightning text-yellow-400 text-3xl"></i> แนวโน้มหลักในอนาคต (Mega Trend 2030)</h4>
+                                                <p id="detailMegaTrend" class="text-slate-300 leading-relaxed text-lg relative z-10"></p>
+                                            </div>
+                                            <div class="bg-white border border-slate-200 rounded-[2rem] p-8 md:p-10 shadow-sm relative overflow-hidden">
+                                                <h4 class="text-2xl text-slate-800 font-bold mb-6 flex items-center gap-3 font-heading"><i class="ph-fill ph-robot text-blue-500 text-3xl"></i> ผลกระทบจาก AI ต่อสาขานี้</h4>
+                                                <div class="mb-6 bg-slate-50 p-4 rounded-xl border border-slate-100 inline-block" id="detailAiRisk"></div>
+                                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                                    <div class="border-l-4 border-red-400 pl-4"><h5 class="font-bold text-slate-800 mb-2">งานที่ AI แทนที่ได้</h5><p class="text-slate-600 text-sm leading-relaxed" id="detailAiReplaced"></p></div>
+                                                    <div class="border-l-4 border-emerald-400 pl-4"><h5 class="font-bold text-slate-800 mb-2">AI ในฐานะเครื่องมือเสริม</h5><p class="text-slate-600 text-sm leading-relaxed" id="detailAiAugmented"></p></div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </main>
+                </div>
+
+                <!-- AI Impact, Advice, Credit -->
+                <div id="view-ai-impact" class="view-panel" data-view-panel="ai-impact">
+                    <section id="ai-impact" class="py-20 bg-dark border-t border-slate-800 relative overflow-hidden">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal relative z-10">
+                            <div class="text-center mb-14"><h2 class="text-3xl md:text-4xl font-bold text-white mb-4 font-heading">AI จะกระทบแต่ละสาขาอย่างไร?</h2></div>
+                            <div id="aiImpactGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+                        </div>
+                    </section>
+                </div>
+                <div id="view-advice" class="view-panel" data-view-panel="advice">
+                    <section id="advice" class="py-20 bg-white border-t border-slate-200">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+                            <div class="text-center mb-12"><h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4 font-heading">เคล็ดลับการเตรียมตัวภาพรวมสำหรับอนาคต</h2></div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                                <div class="bg-slate-50 border border-slate-200 rounded-3xl p-8"><div class="flex items-center gap-4 mb-6"><div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-2xl"><i class="ph-bold ph-backpack"></i></div><h3 class="text-2xl font-bold text-slate-800 font-heading">ระดับมัธยมศึกษา</h3></div><ul class="space-y-5"><li class="flex gap-4"><i class="ph-fill ph-check-circle text-blue-500 text-xl shrink-0 mt-0.5"></i><div><strong class="text-slate-800 block mb-1">คณิต-ฟิสิกส์ คือลมหายใจ:</strong><span class="text-slate-600 text-sm">ต้องเข้าใจที่มา มหาวิทยาลัยสอบแบบกระดาษเปล่าให้พิสูจน์สูตร</span></div></li><li class="flex gap-4"><i class="ph-fill ph-check-circle text-blue-500 text-xl shrink-0 mt-0.5"></i><div><strong class="text-slate-800 block mb-1">ภาษาอังกฤษคือโอกาสระดับสากล:</strong><span class="text-slate-600 text-sm">เทคโนโลยีใหม่ๆ มักใช้ภาษาอังกฤษ หากสื่อสารได้ดี เงินเดือนสามารถเพิ่มขึ้น</span></div></li><li class="flex gap-4"><i class="ph-fill ph-check-circle text-blue-500 text-xl shrink-0 mt-0.5"></i><div><strong class="text-slate-800 block mb-1">ฝึกเขียนโปรแกรมพื้นฐาน:</strong><span class="text-slate-600 text-sm">เริ่มต้นจาก Python ไม่ว่าเรียนสาขาไหน การเขียนโค้ดช่วยสร้างระบบอัตโนมัติ</span></div></li></ul></div>
+                                <div class="bg-slate-50 border border-slate-200 rounded-3xl p-8"><div class="flex items-center gap-4 mb-6"><div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center text-2xl"><i class="ph-bold ph-student"></i></div><h3 class="text-2xl font-bold text-slate-800 font-heading">ระดับมหาวิทยาลัย</h3></div><ul class="space-y-5"><li class="flex gap-4"><i class="ph-fill ph-check-circle text-indigo-500 text-xl shrink-0 mt-0.5"></i><div><strong class="text-slate-800 block mb-1">เกรดเฉลี่ย (GPA) ห้ามต่ำกว่าเกณฑ์:</strong><span class="text-slate-600 text-sm">ควรรักษาเกรดให้อยู่ในระดับ 2.75 - 3.00+ เพื่อให้ผ่านระบบคัดกรองเรซูเม่</span></div></li><li class="flex gap-4"><i class="ph-fill ph-check-circle text-indigo-500 text-xl shrink-0 mt-0.5"></i><div><strong class="text-slate-800 block mb-1">รีบหาโอกาสฝึกงาน (Internship):</strong><span class="text-slate-600 text-sm">อย่ารอจนปี 4 ควรหาประสบการณ์จริงตั้งแต่ปี 2 หรือ 3 ประสบการณ์หน้างานสำคัญมาก</span></div></li><li class="flex gap-4"><i class="ph-fill ph-check-circle text-indigo-500 text-xl shrink-0 mt-0.5"></i><div><strong class="text-slate-800 block mb-1">สร้างผลงาน (Portfolio) ระหว่างเรียน:</strong><span class="text-slate-600 text-sm">เช่น แข่งขัน Hackathon, เขียนโค้ดขึ้น GitHub หรือทำโปรเจกต์แก้ปัญหา</span></div></li></ul></div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <div id="view-credit" class="view-panel" data-view-panel="credit">
+                    <section class="py-20 bg-dark relative overflow-hidden min-h-[calc(100vh-4rem)] flex items-center">
+                        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6 font-heading">ข้อมูลผู้จัดทำ</h2>
+                            <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-[2rem] p-8 md:p-12 text-left">
+                                <div class="flex items-center gap-5 mb-8">
+                                    <div class="w-16 h-16 rounded-2xl bg-blue-500/20 text-blue-300 flex items-center justify-center text-3xl shrink-0 border border-blue-500/30"><i class="ph-fill ph-user"></i></div>
+                                    <div><p class="text-slate-400 text-xs uppercase tracking-widest font-semibold mb-1">ผู้จัดทำ</p><h3 class="text-2xl font-bold text-white font-heading">ธนัชภัทร นุตาลัย</h3></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal สำหรับแสดงข้อมูลสาขาย่อย (Sub-discipline) -->
+    <div id="subBranchModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300" aria-labelledby="modalTitle" role="dialog" aria-modal="true">
+        <div class="bg-white w-11/12 max-w-4xl max-h-[90vh] rounded-[2rem] shadow-2xl flex flex-col overflow-hidden transform scale-95 transition-transform duration-300" id="subBranchModalContent">
+            
+            <!-- Modal Header -->
+            <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between bg-slate-50 relative">
+                <div class="flex items-center gap-4">
+                    <div id="subModalIcon" class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl text-white shadow-md"></div>
+                    <div>
+                        <h3 id="subModalTitle" class="text-xl md:text-2xl font-bold text-slate-800 font-heading"></h3>
+                        <p id="subModalDesc" class="text-slate-500 text-xs md:text-sm mt-1 line-clamp-1"></p>
+                    </div>
+                </div>
+                <button onclick="closeSubModal()" class="text-slate-400 hover:text-slate-700 bg-white hover:bg-slate-200 rounded-full w-10 h-10 flex items-center justify-center transition-colors">
+                    <i class="ph-bold ph-x text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Modal Tabs Nav -->
+            <div class="flex overflow-x-auto hide-scrollbar border-b border-slate-100 px-6 bg-white shrink-0">
+                <button class="sub-tab-btn active px-4 py-3 text-sm text-slate-600 font-semibold whitespace-nowrap hover:text-primary focus:outline-none" data-subtab="sub-overview">ภาพรวม</button>
+                <button class="sub-tab-btn px-4 py-3 text-sm text-slate-600 font-semibold whitespace-nowrap hover:text-primary focus:outline-none" data-subtab="sub-prep">การเตรียมตัว</button>
+                <button class="sub-tab-btn px-4 py-3 text-sm text-slate-600 font-semibold whitespace-nowrap hover:text-primary focus:outline-none" data-subtab="sub-career">อาชีพ</button>
+                <button class="sub-tab-btn px-4 py-3 text-sm text-slate-600 font-semibold whitespace-nowrap hover:text-primary focus:outline-none" data-subtab="sub-tech">เครื่องมือ</button>
+                <button class="sub-tab-btn px-4 py-3 text-sm text-slate-600 font-semibold whitespace-nowrap hover:text-primary focus:outline-none" data-subtab="sub-portfolio">แฟ้มสะสมผลงาน</button>
+                <button class="sub-tab-btn px-4 py-3 text-sm text-slate-600 font-semibold whitespace-nowrap hover:text-primary focus:outline-none" data-subtab="sub-future">อนาคต & AI</button>
+            </div>
+
+            <!-- Modal Tab Contents -->
+            <div class="p-6 overflow-y-auto flex-1 bg-slate-50/50">
+                
+                <!-- Sub Tab 1: Overview -->
+                <div id="sub-overview" class="sub-tab-content animate-[fadeIn_0.3s_ease-out]">
+                    <h4 class="font-bold text-slate-800 mb-3 font-heading flex items-center gap-2"><i class="ph-fill ph-info text-primary"></i> ข้อมูลเชิงลึกเจาะจงสาขานี้</h4>
+                    <p id="subContentOverview" class="text-slate-600 text-sm leading-relaxed bg-white p-5 rounded-xl border border-slate-200 shadow-sm"></p>
+                </div>
+
+                <!-- Sub Tab: Preparation -->
+                <div id="sub-prep" class="sub-tab-content hidden animate-[fadeIn_0.3s_ease-out]">
+                    <h4 class="font-bold text-slate-800 mb-3 font-heading flex items-center gap-2"><i class="ph-fill ph-barbell text-primary"></i> คำแนะนำในการเตรียมตัวและฝึกฝน</h4>
+                    <ul id="subContentPrep" class="space-y-3 bg-white p-5 rounded-xl border border-slate-200 text-sm text-slate-700 shadow-sm"></ul>
+                </div>
+
+                <!-- Sub Tab 2: Career -->
+                <div id="sub-career" class="sub-tab-content hidden animate-[fadeIn_0.3s_ease-out]">
+                    <h4 class="font-bold text-slate-800 mb-3 font-heading flex items-center gap-2"><i class="ph-fill ph-briefcase text-primary"></i> ตำแหน่งงานยอดฮิต (Roles)</h4>
+                    <ul id="subContentCareer" class="space-y-2"></ul>
+                </div>
+
+                <!-- Sub Tab 3: Tech -->
+                <div id="sub-tech" class="sub-tab-content hidden animate-[fadeIn_0.3s_ease-out]">
+                    <h4 class="font-bold text-slate-800 mb-3 font-heading flex items-center gap-2"><i class="ph-fill ph-wrench text-primary"></i> ซอฟต์แวร์และเครื่องมือที่ต้องใช้จริง (Tech Stack)</h4>
+                    <div id="subContentTech" class="flex flex-wrap gap-2 mt-2"></div>
+                </div>
+
+                <!-- Sub Tab 4: Portfolio -->
+                <div id="sub-portfolio" class="sub-tab-content hidden animate-[fadeIn_0.3s_ease-out]">
+                    <h4 class="font-bold text-slate-800 mb-3 font-heading flex items-center gap-2"><i class="ph-fill ph-folder-star text-primary"></i> ไอเดียทำพอร์ตฟอลิโอสำหรับยื่นเข้าเรียน / สมัครงาน</h4>
+                    <ul id="subContentPortfolio" class="space-y-3 bg-white p-5 rounded-xl border border-slate-200 shadow-sm"></ul>
+                </div>
+
+                <!-- Sub Tab 5: Future & AI Impact -->
+                <div id="sub-future" class="sub-tab-content hidden animate-[fadeIn_0.3s_ease-out]">
+                    <!-- Mega Trend (Existing) -->
+                    <div class="bg-gradient-to-r from-slate-900 to-slate-800 rounded-xl p-6 relative overflow-hidden shadow-md border border-slate-700 mb-5">
+                        <i class="ph-duotone ph-rocket absolute -right-4 -bottom-4 text-7xl text-white/5"></i>
+                        <h4 class="text-lg text-white font-bold mb-3 flex items-center gap-2 font-heading relative z-10"><i class="ph-fill ph-lightning text-yellow-400"></i> แนวโน้มในอนาคต</h4>
+                        <p id="subContentFuture" class="text-slate-300 text-sm leading-relaxed relative z-10"></p>
+                    </div>
+                    
+                    <!-- AI Impact for Sub-branch (New) -->
+                    <h4 class="font-bold text-slate-800 mb-3 font-heading flex items-center gap-2"><i class="ph-fill ph-robot text-blue-500"></i> ผลกระทบจาก AI ต่อสาขาย่อยนี้</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-xl border border-red-100 shadow-sm border-l-4 border-l-red-400">
+                            <h5 class="font-bold text-slate-800 mb-2 text-sm flex items-center gap-1"><i class="ph-fill ph-warning text-red-500"></i> งานที่ AI จะเข้ามาแทนที่</h5>
+                            <p id="subContentAiReplaced" class="text-slate-600 text-xs leading-relaxed"></p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-emerald-100 shadow-sm border-l-4 border-l-emerald-400">
+                            <h5 class="font-bold text-slate-800 mb-2 text-sm flex items-center gap-1"><i class="ph-fill ph-rocket-launch text-emerald-500"></i> AI ในฐานะเครื่องมือเสริม (Augmented)</h5>
+                            <p id="subContentAiAugmented" class="text-slate-600 text-xs leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // High School default steps
+        const highSchoolTimeline = [
+            { id: 'ม.4', desc: 'ปูพื้นฐานคณิตศาสตร์ ฟิสิกส์ และเริ่มหัดเขียนโปรแกรม (เช่น Python) เบื้องต้น' },
+            { id: 'ม.5', desc: 'ลงมือทำโปรเจกต์เล็กๆ แข่งโครงงานวิทยาศาสตร์/หุ่นยนต์ สร้างผลงาน (Portfolio) แรก' },
+            { id: 'ม.6', desc: 'เตรียมสอบ TCAS เก็บพอร์ตฟอลิโอ ยื่นเข้าค่ายและกิจกรรมด้านวิศวกรรม' }
+        ];
+
+        // Database enriched with comprehensive AI Impact data for Sub-disciplines
+        const engineeringData = [
+            {
+                id: 'civil', name: 'วิศวกรรมโยธา', subtitle: 'Civil Engineering',
+                icon: 'ph-buildings', color: 'bg-orange-500', lightColor: 'bg-orange-50', textColor: 'text-orange-600', hoverBorder: 'hover:border-orange-500',
+                quote: '"สถาปนิกผู้ออกแบบกระดูกสันหลังของอารยธรรมมนุษย์"',
+                preparation: ['เน้นทำความเข้าใจวิชาฟิสิกส์ (หมวดกลศาสตร์) และคณิตศาสตร์พื้นฐาน (ตรีโกณมิติ, เวกเตอร์)', 'ฝึกจินตนาการการมองภาพ 3 มิติ (Spatial Thinking) ด้วยการสังเกตตึกหรือโครงสร้างรอบตัว', 'ลองหัดใช้โปรแกรมกราฟิก 3D พื้นฐาน เช่น SketchUp หรือ AutoCAD เพื่อปูพื้นฐานการเขียนแบบ'],
+                subDisciplines: [
+                    { 
+                        id: 'civil-struct', title: 'วิศวกรรมโครงสร้าง (Structural)', 
+                        desc: 'ออกแบบตึกต้านแผ่นดินไหว ใช้การคำนวณ Finite Element Method (FEM) หาจุดรับน้ำหนักและความเค้นในโครงสร้าง',
+                        overview: 'เป็นสาขาที่คนเลือกเรียนโยธาใฝ่ฝันมากที่สุด เน้นการวิเคราะห์โครงสร้างอาคาร สะพาน และสิ่งก่อสร้างขนาดใหญ่ เพื่อให้ทนทานต่อแรงกระทำภายนอก เช่น ลม แผ่นดินไหว และน้ำหนักบรรทุก โดยใช้หลักกลศาสตร์และวัสดุศาสตร์อย่างเข้มข้น',
+                        prep: ['ศึกษาหลักการกระจายน้ำหนักของสิ่งก่อสร้างอย่างง่าย (เช่น ทำไมคานต้องเป็นตัว I)', 'เข้าร่วมค่ายวิศวกรรมโยธาที่มหาวิทยาลัยต่างๆ จัดขึ้น'],
+                        career: ['วิศวกรโครงสร้าง (Structural Engineer)', 'ที่ปรึกษาด้านวิศวกรรมโครงสร้าง', 'ผู้ตรวจสอบอาคาร (Building Inspector)'],
+                        tech: ['ETABS', 'SAP2000', 'Revit Structure', 'STAAD.Pro'],
+                        portfolio: ['โมเดลคำนวณแรงรับน้ำหนักของอาคาร 3 มิติ', 'ผลงานการประกวดสร้างสะพานจำลองรับน้ำหนัก (เช่น สะพานไม้ไอติม)'],
+                        future: 'AI Generative Design จะเข้ามาช่วยคำนวณหารูปแบบโครงสร้างที่ใช้วัสดุน้อยที่สุดแต่แข็งแรงที่สุด',
+                        aiImpact: { replaced: 'การคำนวณการรับน้ำหนักลงเสาและคานแบบมาตรฐาน (Standard load calculation) และการดราฟต์แบบ 2D พื้นฐาน', augmented: 'AI ช่วยแนะนำรูปทรงโครงสร้างที่แปลกใหม่แต่ใช้วัสดุน้อยที่สุด (Generative Design) และช่วยตรวจสอบจุดบกพร่องในโมเดล BIM 3 มิติโดยอัตโนมัติ' }
+                    },
+                    { 
+                        id: 'civil-geo', title: 'วิศวกรรมปฐพี (Geotechnical)', 
+                        desc: 'วิเคราะห์ความดันของดิน อุโมงค์ใต้ดิน ฐานรากลึก ป้องกันแผ่นดินทรุด',
+                        overview: 'ศึกษาพฤติกรรมของดินและหิน เพื่อออกแบบรากฐาน (Foundation) กำแพงกันดิน และอุโมงค์ใต้ดิน ซึ่งเป็นหัวใจสำคัญอย่างมากในการก่อสร้างรถไฟฟ้าใต้ดิน ตึกระฟ้า หรือการสร้างบนพื้นที่ดินอ่อน',
+                        prep: ['อ่านบทความและทำความเข้าใจเกี่ยวกับชั้นดิน ปัญหาแผ่นดินทรุด', 'ทำโครงงานวิเคราะห์คุณสมบัติการอุ้มน้ำของดินในท้องถิ่น'],
+                        career: ['วิศวกรปฐพี (Geotechnical Engineer)', 'วิศวกรเจาะสำรวจดิน', 'ผู้เชี่ยวชาญด้านงานอุโมงค์และฐานราก'],
+                        tech: ['PLAXIS 2D/3D', 'GeoStudio', 'AutoCAD Civil 3D'],
+                        portfolio: ['รายงานผลการทดสอบดินในห้องแล็บเบื้องต้น', 'โครงงานวิทยาศาสตร์เกี่ยวกับการทรุดตัวของดิน'],
+                        future: 'การใช้ AI ผสมผสานกับ IoT เซ็นเซอร์ใต้ดินเพื่อตรวจจับและพยากรณ์การทรุดตัวของดินแบบ Real-time',
+                        aiImpact: { replaced: 'การวาดกราฟชั้นดินและพล็อตจุดหลุมเจาะสำรวจ (Borehole logging) แบบแมนนวล', augmented: 'AI วิเคราะห์ข้อมูลเซ็นเซอร์ใต้ดินมหาศาลเพื่อพยากรณ์การทรุดตัวหรือความเสี่ยงดินถล่มล่วงหน้าได้อย่างแม่นยำก่อนเกิดภัยพิบัติ' }
+                    },
+                    { 
+                        id: 'civil-water', title: 'วิศวกรรมแหล่งน้ำ (Water Resources)', 
+                        desc: 'วิเคราะห์การไหลของน้ำ การสร้างเขื่อน และโมเดลป้องกันน้ำท่วมเมือง',
+                        overview: 'จัดการทรัพยากรน้ำ การไหลเวียนของน้ำในธรรมชาติ ออกแบบระบบชลประทาน เขื่อน คลอง ทางระบายน้ำ และการวางแผนป้องกันอุทกภัยระดับเมืองและระดับประเทศ',
+                        prep: ['ติดตามข่าวสารและสถิติเกี่ยวกับทรัพยากรน้ำ ภัยแล้ง น้ำท่วม', 'ทำความเข้าใจหลักการทำงานเบื้องต้นของระบบชลประทานและเขื่อน'],
+                        career: ['วิศวกรแหล่งน้ำ (Water Resources Engineer)', 'วิศวกรชลประทาน', 'นักอุทกวิทยา (Hydrologist)'],
+                        tech: ['HEC-RAS', 'EPANET', 'ArcGIS (สำหรับวิเคราะห์แผนที่ภูมิประเทศ)'],
+                        portfolio: ['โครงงานแบบจำลองการไหลของน้ำหรือการป้องกันน้ำท่วมขัง', 'การทำแผนที่ภูมิศาสตร์ (GIS) ทางแหล่งน้ำ'],
+                        future: 'โมเดลพยากรณ์อากาศที่ขับเคลื่อนด้วย AI จะช่วยจำลองสถานการณ์น้ำท่วมเมือง (Flood Simulation) ได้แม่นยำระดับตารางเมตร',
+                        aiImpact: { replaced: 'การเก็บข้อมูลระดับน้ำรายวัน และการตั้งค่าสมการการไหลของน้ำในท่อแบบ 1D/2D พื้นฐาน', augmented: 'ใช้ Machine Learning จำลองและพยากรณ์เส้นทางน้ำท่วมระดับเมือง (Flood Routing) ตามสภาพอากาศแบบ Real-time' }
+                    },
+                    { 
+                        id: 'civil-trans', title: 'วิศวกรรมขนส่ง (Transportation)', 
+                        desc: 'ออกแบบเรขาคณิตถนน ระบบรางคู่ และจัดการวิศวกรรมจราจร',
+                        overview: 'วางแผนและออกแบบระบบคมนาคม ทั้งโครงข่ายถนน ระบบรางรถไฟ และสนามบิน ให้สอดคล้องกับพฤติกรรมการเดินทาง เพื่อให้การสัญจรมีประสิทธิภาพ รวดเร็ว และปลอดภัยสูงสุด',
+                        prep: ['สังเกตปัญหาจราจรและผังเมืองในชีวิตประจำวันพร้อมคิดหาทางแก้', 'ศึกษาข้อมูลโครงการก่อสร้างรถไฟฟ้าหรือโครงสร้างพื้นฐานระดับชาติ'],
+                        career: ['วิศวกรขนส่งและจราจร', 'นักวางแผนผังเมืองและคมนาคม', 'วิศวกรออกแบบระบบราง'],
+                        tech: ['VISSIM (จำลองจราจร)', 'AutoCAD Civil 3D', 'Synchro'],
+                        portfolio: ['งานวิเคราะห์ปัญหาการจราจรติดขัดบริเวณโรงเรียนและแนวทางแก้ไข', 'การออกแบบแบบจำลองถนนหรือผังเมือง 3D เล็กๆ'],
+                        future: 'เมืองอัจฉริยะ (Smart City) จะใช้ AI ควบคุมสัญญาณไฟจราจรตามความหนาแน่นของรถยนต์แบบอัตโนมัติ',
+                        aiImpact: { replaced: 'การใช้คนหรือกล้องแบบเก่านับปริมาณรถยนต์บนท้องถนนแยกต่างๆ', augmented: 'AI วิเคราะห์และปรับสัญญาณไฟจราจรทั้งโครงข่ายเมืองแบบไดนามิก และวางแผนเส้นทางเชื่อมต่อยานยนต์ไร้คนขับ (Autonomous Vehicles)' }
+                    }
+                ],
+                uniTimeline: [
+                    { id: 'ปี 1', desc: 'ปรับพื้นฐาน Calculus, Physics, เคมี และปรับตัวเข้าสู่การเรียนระดับมหาวิทยาลัย' },
+                    { id: 'ปี 2', desc: 'เริ่มวิชาเฉพาะ เช่น กลศาสตร์วิศวกรรม (Statics/Dynamics), กลศาสตร์วัสดุ, และการสำรวจ (Surveying)' },
+                    { id: 'ปี 3', desc: 'วิเคราะห์โครงสร้าง (Structural Analysis), ออกแบบคอนกรีตเสริมเหล็ก (RC Design) และหาที่ฝึกงาน' },
+                    { id: 'ปี 4', desc: 'ออกแบบโครงสร้างเหล็ก (Steel Design), บริหารงานก่อสร้าง, ทำโปรเจกต์จบ และเตรียมสอบใบประกอบวิชาชีพ (กว.)' }
+                ],
+                techStack: [
+                    '<strong>BIM (Building Information Modeling):</strong> Autodesk Revit, Navisworks',
+                    '<strong>ซอฟต์แวร์วิเคราะห์โครงสร้าง:</strong> ETABS, SAP2000, STAAD.Pro, PLAXIS 3D',
+                    '<strong>การบริหารโครงการ:</strong> Primavera P6, Microsoft Project'
+                ],
+                license: '<strong>บังคับ:</strong> ต้องสอบ "ใบประกอบวิชาชีพวิศวกรรมควบคุม (กว.) สาขาโยธา"',
+                megaTrend: 'อาคารเพื่อสิ่งแวดล้อม (Green Building / LEED), การพิมพ์คอนกรีต 3 มิติ (3D Printed Concrete), โครงสร้างพื้นฐานอัจฉริยะที่มีเซ็นเซอร์ตรวจจับรอยร้าว (Smart Infrastructure)',
+                salary: { junior: '25,000 - 40,000 ฿', senior: '45,000 - 80,000 ฿', manager: '80,000 - 150,000+ ฿', topTier: 'ผู้จัดการโครงการก่อสร้างขนาดใหญ่ (Mega Projects)' },
+                compareScores: { math: 3, physics: 4, coding: 1, salary: 3, difficulty: 3 },
+                skillTree: [
+                    { category: 'การออกแบบ & BIM', items: ['AutoCAD', 'Revit', 'Navisworks'] },
+                    { category: 'การวิเคราะห์โครงสร้าง', items: ['ETABS', 'SAP2000', 'STAAD.Pro'] },
+                    { category: 'การบริหารโครงการ', items: ['Primavera P6', 'MS Project', 'การประเมินราคา (Cost)'] }
+                ],
+                universities: ['จุฬาลงกรณ์มหาวิทยาลัย', 'มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (KMUTT)', 'มหาวิทยาลัยเกษตรศาสตร์', 'มหาวิทยาลัยขอนแก่น'],
+                tcas: ['TGAT', 'TPAT3 (ความถนัดวิศวกรรม)', 'A-Level คณิตศาสตร์ 1', 'A-Level ฟิสิกส์'],
+                portfolio: [
+                    'การนำเสนอผลงานโมเดลสะพานรับน้ำหนัก (Spaghetti Bridge หรือ ไม้ไอติม)',
+                    'ผลงานการเขียนแบบโครงสร้าง 2D/3D เบื้องต้น (SketchUp / AutoCAD / Revit)'
+                ],
+                careerPath: ['วิศวกรหน้างาน (Site Engineer)', 'วิศวกรโครงการ (Project Engineer)', 'ผู้จัดการโครงการก่อสร้าง (Construction Manager)', 'ผู้อำนวยการโครงการ (Project Director)'],
+                careerOptions: [
+                    { role: 'วิศวกรโครงสร้าง (Structural Engineer)', desc: 'วิเคราะห์และคำนวณแบบก่อสร้างอาคารให้ปลอดภัยและได้มาตรฐาน' },
+                    { role: 'วิศวกรควบคุมงาน (Site Engineer)', desc: 'บริหารทีมช่าง ควบคุมระยะเวลา วัสดุ และคุณภาพงานก่อสร้างหน้าไซต์งานโดยตรง' }
+                ],
+                workplaces: ['บริษัทรับเหมาก่อสร้างชั้นนำ', 'บริษัทที่ปรึกษาด้านวิศวกรรม', 'หน่วยงานรัฐวิสาหกิจ/ราชการ'],
+                furtherStudy: ['ปริญญาโท บริหารงานก่อสร้าง (Construction Management)', 'MBA (บริหารธุรกิจ)'],
+                aiImpact: {
+                    risk: 2,
+                    replaced: 'งานคำนวณรับแรงโครงสร้างพื้นฐานที่มีรูปแบบซ้ำๆ และการร่างแบบ 2D เบื้องต้น',
+                    augmented: 'AI ผสานกับ BIM ช่วยออกแบบอัตโนมัติ (Generative Design) ตรวจจับการชนกันของท่อและโครงสร้างล่วงหน้า แต่การเซ็นรับรองแบบและตัดสินใจแก้ปัญหาหน้างานยังต้องใช้มนุษย์',
+                    skills: ['การสร้างแฝดดิจิทัล (Digital Twin)', 'Generative Design', 'การประสานงาน BIM ขั้นสูง']
+                }
+            },
+            {
+                id: 'computer', name: 'วิศวกรรมคอมพิวเตอร์', subtitle: 'Computer Engineering',
+                icon: 'ph-desktop-tower', color: 'bg-blue-600', lightColor: 'bg-blue-50', textColor: 'text-blue-600', hoverBorder: 'hover:border-blue-600',
+                quote: '"ผู้เนรมิตสติปัญญาให้ฮาร์ดแวร์ และสถาปนิกแห่งโลกดิจิทัล"',
+                preparation: ['ฝึกฝนตรรกะและกระบวนการคิดแก้ปัญหาเป็นลำดับขั้นตอน (Logical Thinking)', 'เริ่มต้นเรียนรู้การเขียนโปรแกรมภาษา Python, C หรือ JavaScript เบื้องต้น', 'หมั่นติดตามข่าวสารเทคโนโลยี AI, Cloud และการพัฒนา Software ระดับสากล'],
+                subDisciplines: [
+                    { 
+                        id: 'comp-sw', title: 'Software Engineering & Architecture', 
+                        desc: 'วางโครงสร้างระบบแอปพลิเคชันขนาดใหญ่แบบ Microservices ให้รองรับผู้ใช้งานหลักล้านคนได้พร้อมกัน',
+                        overview: 'เน้นการออกแบบสถาปัตยกรรมซอฟต์แวร์ที่ซับซ้อน (System Architecture) การเขียนโค้ดทั้งฝั่ง Frontend ที่ต้องสวยงามและ Backend ที่ต้องทำงานหนัก รวมถึงจัดการฐานข้อมูล (Database)',
+                        prep: ['ลองสร้างเว็บไซต์ง่ายๆ ด้วย HTML/CSS/JS หรือเขียนบอท Discord', 'ทำโจทย์อัลกอริทึมในแพลตฟอร์มเช่น LeetCode หรือ HackerRank พื้นฐาน'],
+                        career: ['วิศวกรซอฟต์แวร์ (Backend/Frontend)', 'สถาปนิกซอฟต์แวร์ (Software Architect)'],
+                        tech: ['TypeScript', 'Go', 'Java (Spring)', 'PostgreSQL'],
+                        portfolio: ['เว็บไซต์หรือแอปพลิเคชันที่ใช้งานได้จริง (Host บนอินเทอร์เน็ตให้กดดูได้)'],
+                        future: 'AI Developer Assistant จะเขียนโค้ดพื้นฐานแทน วิศวกรต้องขยับไปดูภาพรวมระบบ',
+                        aiImpact: { replaced: 'การเขียนโค้ดซ้ำๆ (Boilerplate), การร่างหน้า UI พื้นฐาน, และการเขียน Test case เบื้องต้น (Unit tests)', augmented: 'AI ทำหน้าที่เป็นผู้ช่วย (Pair-programmer อย่าง GitHub Copilot) ทำให้วิศวกรทำงานไวขึ้น 3 เท่า และขยับไปโฟกัสการออกแบบ System Architecture แทน' }
+                    },
+                    { 
+                        id: 'comp-ai', title: 'ปัญญาประดิษฐ์ (AI) & Machine Learning', 
+                        desc: 'พัฒนาและฝึกสอนโมเดล AI (Deep Learning, Large Language Models, ระบบ Computer Vision)',
+                        overview: 'สร้างระบบคอมพิวเตอร์ที่สามารถเรียนรู้และตัดสินใจได้จากข้อมูลมหาศาล ด้วยคณิตศาสตร์ระดับสูง รวมถึงการทำโมเดลประมวลผลภาษา (NLP) และภาพ (Vision)',
+                        prep: ['เน้นศึกษาคณิตศาสตร์เรื่องเมทริกซ์ (Linear Algebra) สถิติ และแคลคูลัสประยุกต์', 'ลองรันโค้ด Machine Learning จาก Google Colab หรือแพลตฟอร์ม Kaggle'],
+                        career: ['วิศวกรปัญญาประดิษฐ์ (AI Engineer)', 'นักวิทยาศาสตร์ข้อมูล (Data Scientist)'],
+                        tech: ['Python', 'TensorFlow / PyTorch', 'HuggingFace', 'SQL'],
+                        portfolio: ['โปรเจกต์ฝึกสอน AI เบื้องต้น (เช่น เขียนโค้ดให้ AI แยกแยะรูปภาพ)'],
+                        future: 'เทรนด์ของการสร้าง AI เอเจนต์ (AI Agents) ที่โต้ตอบกันเองได้',
+                        aiImpact: { replaced: 'การปรับจูนพารามิเตอร์โมเดลแบบแมนนวล (Manual Hyperparameter Tuning) ซึ่ง AutoML ทำแทนได้หมดแล้ว', augmented: 'สร้าง AI รูปแบบใหม่ๆ, พัฒนาระบบ AI Agent อัตโนมัติ, และการควบคุมจริยธรรม/ความปลอดภัยของ AI (AI Alignment)' }
+                    },
+                    { 
+                        id: 'comp-cloud', title: 'Cloud Computing & DevOps', 
+                        desc: 'บริหารจัดการเซิร์ฟเวอร์บนระบบคลาวด์ (AWS, Azure) และทำระบบ CI/CD เพื่ออัปเดตโค้ดอัตโนมัติ',
+                        overview: 'ผู้ดูแลโครงสร้างพื้นฐาน (Infrastructure) ทั้งระบบ ไม่ให้เซิร์ฟเวอร์ล่มเมื่อคนเข้าเยอะๆ และเป็นผู้สร้างระบบออโตเมชัน นำโค้ดที่โปรแกรมเมอร์เขียนขึ้นไปรันบนเซิร์ฟเวอร์จริงได้อย่างปลอดภัยไม่มีสะดุด',
+                        prep: ['เรียนรู้คำสั่ง Linux (Command Line) พื้นฐาน', 'ลองศึกษาการทำงานของ Server, IP Address, DNS และ Network เบื้องต้น'],
+                        career: ['วิศวกรระบบคลาวด์ (Cloud Engineer)', 'DevOps Engineer', 'Site Reliability Engineer (SRE)'],
+                        tech: ['AWS / Google Cloud', 'Linux', 'Docker / Kubernetes', 'Terraform (IaC)'],
+                        portfolio: ['การเขียนโค้ดบรรจุลงใน Container (Docker) หรือโฮสต์โปรเจกต์ส่วนตัวบน AWS/GCP'],
+                        future: 'เทรนด์ Serverless Architecture แบบเต็มรูปแบบ',
+                        aiImpact: { replaced: 'การตั้งค่า Server ด้วยมือทีละตัว และการสอดส่องสถานะระบบ (Monitoring) ตลอด 24 ชม. แบบเดิม', augmented: 'AIOps จะเข้ามาวิเคราะห์ Log มหาศาลเพื่อทำนายว่า Server กำลังจะล่มหรือรับโหลดหนักตอนไหน แล้วสั่งขยายขนาดระบบ (Scale) รอไว้ล่วงหน้า' }
+                    },
+                    { 
+                        id: 'comp-cyber', title: 'ความปลอดภัยทางไซเบอร์ (Cybersecurity)', 
+                        desc: 'การเข้ารหัสข้อมูล ทดสอบเจาะระบบ (Penetration Testing) และป้องกันการโจมตีเครือข่าย',
+                        overview: 'ปกป้องระบบคอมพิวเตอร์และข้อมูลสำคัญขององค์กรจากการถูกแฮ็ก การเรียกค่าไถ่ (Ransomware) ทั้งการเป็นฝ่ายป้องกัน (Blue Team) และการเป็นนักเจาะระบบจริยธรรม (Red Team/Ethical Hacking) เพื่อหาช่องโหว่ล่วงหน้า',
+                        prep: ['ศึกษาวิธีการทำงานของโปรโตคอลอินเทอร์เน็ต (TCP/IP)', 'ลองเล่นเกมจำลองการเจาะระบบ CTF (Capture The Flag) ระดับเริ่มต้น'],
+                        career: ['วิศวกรความปลอดภัย (Security Engineer)', 'นักเจาะระบบเพื่อจริยธรรม (Penetration Tester)'],
+                        tech: ['Kali Linux', 'Wireshark', 'Metasploit', 'OWASP Top 10'],
+                        portfolio: ['รายงานหรือ Write-up จากการแข่งขันทักษะความปลอดภัยไซเบอร์ (CTF)'],
+                        future: 'AI จะถูกใช้ทั้งในฝั่งแฮกเกอร์เพื่อโจมตีเจาะระบบอัตโนมัติและสร้างมัลแวร์แบบใหม่',
+                        aiImpact: { replaced: 'การสแกนหาช่องโหว่พื้นฐาน (Vulnerability scanning) และการกรองสแปมเบื้องต้น', augmented: 'AI วิเคราะห์พฤติกรรมเครือข่ายเพื่อตรวจจับการแฮ็กแบบใหม่ที่ไม่เคยมีในฐานข้อมูลมาก่อน (Zero-day attack) แบบ Real-time ทันทีที่เกิดความผิดปกติ' }
+                    }
+                ],
+                uniTimeline: [
+                    { id: 'ปี 1', desc: 'เรียนรู้พื้นฐานคณิตศาสตร์และวิชาวิทยาศาสตร์ (Physics, Calculus) พร้อมฝึกเขียนภาษา C/Python' },
+                    { id: 'ปี 2', desc: 'เริ่มวิชาเจาะลึก เช่น โครงสร้างข้อมูลและอัลกอริทึม (Data Structures), คณิตศาสตร์ไม่ต่อเนื่อง (Discrete Math), การออกแบบวงจรดิจิทัล' },
+                    { id: 'ปี 3', desc: 'เรียนระบบปฏิบัติการ (OS), เครือข่าย (Networks), ฐานข้อมูล (Databases) และเริ่มหาที่ฝึกงานสาย Tech' },
+                    { id: 'ปี 4', desc: 'เลือกสายที่สนใจเป็นพิเศษ (AI, Security, Cloud) ทำโปรเจกต์จบ (Capstone)' }
+                ],
+                techStack: [
+                    '<strong>ภาษาโปรแกรมยอดฮิต:</strong> Python, Go/Rust, JavaScript/TypeScript',
+                    '<strong>ระบบโครงสร้างพื้นฐาน:</strong> Docker, Kubernetes, Linux, AWS/Azure/GCP',
+                    '<strong>Version Control:</strong> Git และระบบ GitHub'
+                ],
+                license: '<strong>ไม่เน้นใบ กว.:</strong> สายนี้มักวัดความสามารถกันที่ผลงาน (Portfolio) บน GitHub และใบรับรองทักษะเฉพาะทางระดับสากล',
+                megaTrend: 'ควอนตัมคอมพิวติ้ง (Quantum Computing), Edge AI (รัน AI บนอุปกรณ์ชิ้นเล็กโดยตรง), เทคโนโลยีบล็อกเชน (Web3)',
+                salary: { junior: '35,000 - 65,000 ฿', senior: '80,000 - 150,000 ฿', manager: '150,000 - 250,000+ ฿', topTier: 'วิศวกร AI เชิงลึก, ผู้เชี่ยวชาญ Cybersec, วิศวกรทำงานระยะไกล (Remote)' },
+                compareScores: { math: 5, physics: 3, coding: 5, salary: 5, difficulty: 5 },
+                skillTree: [
+                    { category: 'การเขียนโปรแกรม', items: ['Python', 'Go/Rust', 'TypeScript'] },
+                    { category: 'Data & AI', items: ['Machine Learning', 'Deep Learning', 'SQL/NoSQL'] },
+                    { category: 'Cloud & DevOps', items: ['Docker', 'Kubernetes', 'AWS/Azure'] }
+                ],
+                universities: ['สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง (KMITL)', 'จุฬาลงกรณ์มหาวิทยาลัย', 'มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี', 'มหาวิทยาลัยสงขลานครินทร์ (PSU)'],
+                tcas: ['TGAT', 'TPAT3', 'A-Level คณิตศาสตร์ 1', 'A-Level ฟิสิกส์'],
+                portfolio: [
+                    'หน้าโปรไฟล์ GitHub ที่รวบรวม Source Code แพลตฟอร์ม บอท หรือเกม',
+                    'เว็บไซต์หรือแอปพลิเคชันที่เปิดใช้งานได้จริง (Deployed)'
+                ],
+                careerPath: ['Software Engineer รุ่นเยาว์', 'Senior Software Engineer', 'หัวหน้าทีมเทคโนโลยี (Tech Lead)', 'ผู้อำนวยการฝ่ายวิศวกรรม (Engineering Director) / CTO'],
+                careerOptions: [
+                    { role: 'วิศวกรซอฟต์แวร์ (Software Engineer)', desc: 'พัฒนา ออกแบบ และดูแลรักษาระบบแอปพลิเคชันหรือแพลตฟอร์ม' },
+                    { role: 'วิศวกรข้อมูล (Data Engineer)', desc: 'สร้างระบบท่อส่งข้อมูล (Data Pipelines) เพื่อเตรียมข้อมูลมหาศาล' }
+                ],
+                workplaces: ['Tech Company ชั้นนำ (เช่น Agoda, LINE, Grab, Shopee)', 'บริษัท Software House', 'สถาบันการเงินและธนาคาร'],
+                furtherStudy: ['ปริญญาโท ปัญญาประดิษฐ์และวิทยาการข้อมูล (Data Science & AI)', 'ปริญญาโท ความมั่นคงปลอดภัยไซเบอร์ (Cybersecurity)'],
+                aiImpact: {
+                    risk: 4,
+                    replaced: 'การเขียนโค้ดที่เป็นแพทเทิร์นซ้ำๆ (Boilerplate), การทดสอบซอฟต์แวร์เบื้องต้น',
+                    augmented: 'AI Coding Assistant (เช่น GitHub Copilot) ช่วยเร่งความเร็วในการเขียนโค้ด แต่วิศวกรที่เข้าใจระบบใหญ่ยังจำเป็นมาก',
+                    skills: ['AI System Design', 'MLOps', 'Prompt Engineering สำหรับนักพัฒนา']
+                }
+            },
+            {
+                id: 'mechanical', name: 'วิศวกรรมเครื่องกล', subtitle: 'Mechanical Engineering',
+                icon: 'ph-nut', color: 'bg-slate-700', lightColor: 'bg-slate-100', textColor: 'text-slate-700', hoverBorder: 'hover:border-slate-700',
+                quote: '"จ้าวแห่งพลวัต พลังงาน และการออกแบบกลไกขับเคลื่อนสรรพสิ่ง"',
+                preparation: ['ทำความเข้าใจฟิสิกส์เรื่องแรง การเคลื่อนที่ (นิวตัน) และอุณหพลศาสตร์ให้ลึกซึ้ง', 'ฝึกฝนและทำความคุ้นเคยกับทักษะงานช่างพื้นฐาน (กลึง, เชื่อม)', 'ลองวาดแบบร่างกลไกต่างๆ หรือเรียนรู้การใช้โปรแกรมวาดแบบ 3 มิติ'],
+                subDisciplines: [
+                    { 
+                        id: 'mech-design', title: 'การออกแบบเครื่องจักรกล (Machine Design)', 
+                        desc: 'คำนวณการรับภาระ ความล้าของวัสดุ (Fatigue) เพื่อให้ชิ้นส่วน สปริง เกียร์ ทำงานได้โดยไม่แตกหัก',
+                        overview: 'ศึกษาหลักกลศาสตร์ วัสดุศาสตร์ และพฤติกรรมของวัสดุภายใต้แรงกระทำ เพื่อออกแบบเครื่องจักร ชิ้นส่วนยานยนต์ให้ใช้งานได้ยาวนาน ปลอดภัย ประหยัดวัสดุ โดยทำงานร่วมกับโปรแกรมคอมพิวเตอร์',
+                        prep: ['โหลดแอปพลิเคชัน 3D CAD มาลองขึ้นรูปชิ้นส่วนแบบง่าย', 'ศึกษาการทำงานของเฟือง คาน และกลไกของเล่น'],
+                        career: ['วิศวกรออกแบบ (Design Engineer)', 'วิศวกรวิเคราะห์ความเค้น (Stress Engineer)'],
+                        tech: ['SolidWorks', 'NX', 'ANSYS Mechanical (FEA)'],
+                        portfolio: ['การออกแบบชิ้นส่วน 3 มิติ (CAD) ด้วย SolidWorks หรือ AutoCAD'],
+                        future: 'Topology Optimization ควบคู่กับ AI จะสามารถคำนวณหาน้ำหนักและรูปร่างชิ้นส่วนที่ประหลาดแต่เบาที่สุด',
+                        aiImpact: { replaced: 'การดราฟต์แบบ 2D พื้นฐาน และการคำนวณชิ้นส่วนง่ายๆ ที่มีสูตรสำเร็จรูป', augmented: 'ซอฟต์แวร์ Generative AI สามารถเสนอดีไซน์ 3D ออกมาหลายร้อยแบบให้เลือกตามข้อจำกัดของวัสดุ ช่วยลดน้ำหนักเครื่องจักรลงมหาศาล' }
+                    },
+                    { 
+                        id: 'mech-fluid', title: 'วิศวกรรมความร้อนและของไหล', 
+                        desc: 'ศึกษาพลศาสตร์การไหล, การถ่ายเทความร้อน และออกแบบระบบ HVAC',
+                        overview: 'ศาสตร์การควบคุมอุณหภูมิ การระบายความร้อน (Cooling) ในเครื่องจักร หรือระบบปรับอากาศขนาดใหญ่ในตึก (HVAC) และการไหลของอากาศ/ของเหลวในระบบท่อ',
+                        prep: ['ทำความเข้าใจเรื่องความดัน การลอยตัว และการถ่ายเทความร้อน', 'สังเกตระบบการทำงานของแอร์ เครื่องทำน้ำอุ่น หรือปั๊มน้ำในบ้าน'],
+                        career: ['วิศวกรระบบปรับอากาศ (HVAC Engineer)', 'วิศวกรวิเคราะห์ของไหล (CFD Engineer)'],
+                        tech: ['ANSYS Fluent (CFD)', 'Revit MEP', 'AutoCAD'],
+                        portfolio: ['การทำแบบจำลองความร้อน (Thermal Simulation) เบื้องต้น'],
+                        future: 'การใช้ AI จัดการระบบความเย็นอัจฉริยะ (Smart Cooling) ใน Data Center ระดับสากลแบบอัตโนมัติ',
+                        aiImpact: { replaced: 'การตี Mesh ง่ายๆ ในโปรแกรมวิเคราะห์ CFD', augmented: 'AI เข้ามาช่วยประเมินพฤติกรรมความปั่นป่วนของของไหล (Turbulence) ช่วยลดเวลาในการประมวลผลสมการที่ซับซ้อนให้เร็วขึ้น 10 เท่า' }
+                    },
+                    { 
+                        id: 'mech-auto', title: 'ยานยนต์และอากาศยาน (Automotive/Aerospace)', 
+                        desc: 'อากาศพลศาสตร์ (Aerodynamics), ระบบส่งกำลัง และนวัตกรรมยานยนต์ไฟฟ้า',
+                        overview: 'ออกแบบยานพาหนะตั้งแต่รถยนต์ธรรมดา รถยนต์ไฟฟ้า (EV) ไปจนถึงชิ้นส่วนอากาศยานและโดรน โดยเน้นหลักอากาศพลศาสตร์ ลดแรงต้านเพื่อประหยัดเชื้อเพลิงหรือแบตเตอรี่',
+                        prep: ['ติดตามเทคโนโลยียานยนต์ไฟฟ้า (EV) และแบตเตอรี่รุ่นใหม่', 'ศึกษาหลักอากาศพลศาสตร์ (Aerodynamics) พื้นฐานของการบินหรือรถแข่ง'],
+                        career: ['วิศวกรยานยนต์ (Automotive Engineer)', 'วิศวกรอากาศยาน (Aerospace Engineer)'],
+                        tech: ['CATIA', 'MATLAB/Simulink', 'STAR-CCM+'],
+                        portfolio: ['การเข้าร่วมการแข่งขันสร้างรถประหยัดพลังงาน รถพลังงานแสงอาทิตย์ หรือโดรน'],
+                        future: 'การเปลี่ยนผ่านสู่ยานยนต์ไฟฟ้า (EV) อย่างเต็มรูปแบบ การพัฒนาเทคโนโลยีแบตเตอรี่',
+                        aiImpact: { replaced: 'งานทดสอบ Aerodynamic บางส่วนในอุโมงค์ลมสามารถถูกจำลองด้วย AI ได้โดยไม่ต้องสร้างโมเดลจริงเสมอไป', augmented: 'การประยุกต์ใช้ AI ในระบบควบคุมยานยนต์ไร้คนขับ (Autonomous Driving) และระบบจัดการอุณหภูมิแบตเตอรี่ EV อย่างชาญฉลาด' }
+                    },
+                    { 
+                        id: 'mech-robo', title: 'วิทยาการหุ่นยนต์ (Robotics)', 
+                        desc: 'การออกแบบข้อต่อโครงสร้างเชิงกล (Kinematics) เพื่อสร้างหุ่นยนต์',
+                        overview: 'ผสานความรู้ด้านกลศาสตร์เข้ากับระบบควบคุม เพื่อคำนวณข้อต่อแขนกลของหุ่นยนต์ (Kinematics) ให้ขยับได้อย่างแม่นยำระดับมิลลิเมตร รับน้ำหนักได้ดีโดยมอเตอร์ไม่รับภาระเกิน',
+                        prep: ['ลองประกอบชุดคิทหุ่นยนต์เบื้องต้น หรือชิ้นส่วนเลโก้เทคนิค (LEGO Technic)', 'ศึกษาเรื่องเซ็นเซอร์พื้นฐานและมอเตอร์ไฟฟ้าแบบต่างๆ'],
+                        career: ['วิศวกรหุ่นยนต์ฮาร์ดแวร์ (Robotics Hardware Engineer)'],
+                        tech: ['ROS', 'SolidWorks', 'MATLAB/Simulink'],
+                        portfolio: ['การสร้างและออกแบบข้อต่อหุ่นยนต์ที่ขยับได้จริง'],
+                        future: 'หุ่นยนต์เลียนแบบชีวภาพ (Soft Robotics) ที่ใช้โครงสร้างยืดหยุ่นแทนเหล็กแข็ง',
+                        aiImpact: { replaced: 'การป้อนพิกัดสั่งงานหุ่นยนต์ (Teaching Pendant) แบบทีละสเตปตายตัว', augmented: 'ผสาน Reinforcement Learning เข้ากับกลศาสตร์ ทำให้หุ่นยนต์สามารถทรงตัว เดิน หรือหยิบของที่ไม่คุ้นเคยได้เอง (เช่น หุ่นยนต์หมา Boston Dynamics)' }
+                    }
+                ],
+                uniTimeline: [
+                    { id: 'ปี 1', desc: 'ปรับพื้นฐานแคลคูลัสขั้นสูง ฟิสิกส์ และวิชาพื้นฐานทางวิศวกรรม (Drawing/Workshop ปฏิบัติงานช่าง)' },
+                    { id: 'ปี 2', desc: 'เรียนรู้พื้นฐานวิศวกรรมเฉพาะ: Statics (สถิตยศาสตร์), Dynamics (พลศาสตร์), Thermodynamics, Mechanics of Materials' },
+                    { id: 'ปี 3', desc: 'เรียนกลศาสตร์ของไหล (Fluid Mechanics), การถ่ายเทความร้อน, การออกแบบเครื่องจักร และเริ่มหาที่ฝึกงานตามโรงงาน' },
+                    { id: 'ปี 4', desc: 'เรียนวิชาระบบควบคุม (Control Systems), พลังงานทางเลือก เลือกสายความเชี่ยวชาญ' }
+                ],
+                techStack: [
+                    '<strong>โปรแกรมออกแบบ (CAD):</strong> SolidWorks, Siemens NX, CATIA',
+                    '<strong>โปรแกรมจำลองวิเคราะห์ (CAE/Simulation):</strong> ANSYS',
+                    '<strong>ภาษาที่ควรเสริม:</strong> Python หรือ MATLAB'
+                ],
+                license: '<strong>บังคับในบางลักษณะงาน:</strong> ผู้ควบคุมหม้อไอน้ำ (Boiler), ระบบรับแรงดันสูง, ระบบปรับอากาศในอาคารใหญ่ ต้องมี กว.',
+                megaTrend: 'ยานยนต์ไฟฟ้า (EV) และแบตเตอรี่, การพิมพ์ 3 มิติสำหรับชิ้นส่วนโลหะ (Metal 3D Printing)',
+                salary: { junior: '25,000 - 40,000 ฿', senior: '45,000 - 80,000 ฿', manager: '80,000 - 140,000+ ฿', topTier: 'วิศวกรออกแบบระบบท่อความดันสูง Offshore, ผู้เชี่ยวชาญการวิเคราะห์ CAE ขั้นสูง' },
+                compareScores: { math: 4, physics: 5, coding: 2, salary: 3, difficulty: 4 },
+                skillTree: [
+                    { category: 'การออกแบบ 3 มิติ (CAD)', items: ['SolidWorks', 'CATIA', 'การอ่านแบบ GD&T'] },
+                    { category: 'การวิเคราะห์จำลอง (CAE)', items: ['ANSYS', 'FEA (ไฟไนต์เอลิเมนต์)', 'CFD (ของไหล)'] },
+                    { category: 'การผลิตและพลังงาน', items: ['เครื่องจักร CNC', 'การออกแบบระบบ HVAC', 'EV Powertrain'] }
+                ],
+                universities: ['จุฬาลงกรณ์มหาวิทยาลัย', 'มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ', 'สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง', 'มหาวิทยาลัยเชียงใหม่'],
+                tcas: ['TGAT', 'TPAT3', 'A-Level คณิตศาสตร์ 1', 'A-Level ฟิสิกส์'],
+                portfolio: [
+                    'ผลงานการออกแบบชิ้นส่วนด้วยโปรแกรม CAD พร้อมพิมพ์ 3D',
+                    'โปรเจกต์สิ่งประดิษฐ์หรือเครื่องจักรกลต้นแบบที่ทำงานได้จริง'
+                ],
+                careerPath: ['วิศวกรออกแบบ/หน้างาน', 'วิศวกรเครื่องกลอาวุโส', 'ผู้จัดการฝ่ายวิศวกรรม', 'ผู้อำนวยการโรงงาน'],
+                careerOptions: [
+                    { role: 'วิศวกรออกแบบและพัฒนา (R&D / Design Engineer)', desc: 'ออกแบบชิ้นส่วนยานยนต์ อุปกรณ์ ให้ผลิตได้จริงและทนทาน' },
+                    { role: 'วิศวกรระบบปรับอากาศและท่อ (HVAC/Piping Engineer)', desc: 'คำนวณและคุมงานติดตั้งระบบแอร์ ระบบระบายอากาศในอาคารใหญ่' }
+                ],
+                workplaces: ['อุตสาหกรรมยานยนต์', 'อุตสาหกรรมพลังงานและปิโตรเคมี', 'โรงงานอุตสาหกรรมการผลิตทุกประเภท'],
+                furtherStudy: ['ปริญญาโท วิศวกรรมยานยนต์ขั้นสูง (EV)', 'ปริญญาโท วิศวกรรมเมคคาทรอนิกส์ (Mechatronics)'],
+                aiImpact: {
+                    risk: 2,
+                    replaced: 'การคำนวณสูตรเบื้องต้นที่ทำซ้ำๆ และการร่างโมเดล 3 มิติจากแบบร่างพื้นฐาน',
+                    augmented: 'AI Generative Design จะช่วยนำเสนอรูปแบบโครงสร้างที่แปลกใหม่ แต่วิศวกรต้องเป็นผู้ตัดสินใจนำมาผลิตจริง',
+                    skills: ['Generative Design Software', 'เทคโนโลยียานยนต์ไฟฟ้า (EV/Battery)', 'Digital Twin']
+                }
+            },
+            {
+                id: 'electrical', name: 'วิศวกรรมไฟฟ้า', subtitle: 'Electrical Engineering',
+                icon: 'ph-lightning', color: 'bg-yellow-500', lightColor: 'bg-yellow-50', textColor: 'text-yellow-600', hoverBorder: 'hover:border-yellow-500',
+                quote: '"ผู้กุมบังเหียนพลังงาน ข้อมูล และระบบประสาทส่วนกลางของเทคโนโลยี"',
+                preparation: ['ตั้งใจเรียนฟิสิกส์เรื่องไฟฟ้า แม่เหล็ก และกฎวงจรต่างๆ ให้เข้าใจถึงแก่น', 'ลองประกอบวงจรไฟฟ้าอย่างง่าย เล่นกับชุดคิดอิเล็กทรอนิกส์', 'ฝึกเขียนโปรแกรม C หรือ C++ สำหรับควบคุมไมโครคอนโทรลเลอร์'],
+                subDisciplines: [
+                    { 
+                        id: 'elec-power', title: 'ไฟฟ้ากำลัง (Power Systems)', 
+                        desc: 'การผลิต การจำหน่ายกระแสไฟฟ้าแรงสูง (High Voltage), สถานีไฟฟ้าย่อย, และระบบป้องกัน',
+                        overview: 'ดูแลสายส่งไฟฟ้าแรงสูงจากโรงไฟฟ้าถึงบ้านเรือน การออกแบบระบบไฟฟ้าในอาคารขนาดใหญ่ (ระบบไฟ 3 เฟส) หม้อแปลง และระบบป้องกันไฟลัดวงจร เป็นสาขาที่เน้นเรื่องความปลอดภัยสูงที่สุด',
+                        prep: ['ทำความเข้าใจระบบไฟ 1 เฟส และ 3 เฟส เบื้องต้น', 'ศึกษาระบบโซลาร์เซลล์ อินเวอร์เตอร์ และพลังงานทดแทนรูปแบบต่างๆ'],
+                        career: ['วิศวกรไฟฟ้ากำลัง (Power Engineer)', 'วิศวกรออกแบบระบบอาคาร (MEP)'],
+                        tech: ['ETAP', 'AutoCAD Electrical', 'DIALux'],
+                        portfolio: ['การต่อวงจรไฟฟ้าพื้นฐาน หรือโครงงานโซลาร์เซลล์ขนาดเล็ก'],
+                        future: 'ระบบ สมาร์ทกริด (Smart Grid) การซื้อขายไฟฟ้าเสรี และระบบกักเก็บพลังงานแบตเตอรี่ยักษ์ (ESS)',
+                        aiImpact: { replaced: 'การจดบันทึกค่ามิเตอร์, การคำนวณโหลดไฟฟ้าในอาคารแบบตายตัวพื้นฐาน', augmented: 'AI จัดการข้อมูล Smart Grid พยากรณ์ความต้องการใช้ไฟฟ้าล่วงหน้า (Load Forecasting) เพื่อผลิตไฟให้พอดีและประหยัดที่สุดแบบ Real-time' }
+                    },
+                    { 
+                        id: 'elec-electronics', title: 'อิเล็กทรอนิกส์ (Electronics)', 
+                        desc: 'การออกแบบแผงวงจร (PCB), ไมโครชิป, และอุตสาหกรรมเซมิคอนดักเตอร์ (Semiconductor)',
+                        overview: 'การออกแบบและผลิตแผงวงจรรวม (IC Design) อุปกรณ์เครื่องใช้ไฟฟ้า และชิปประมวลผลขนาดจิ๋ว (Microchips) ที่อยู่ในมือถือ คอมพิวเตอร์ ยันจรวดอวกาศ',
+                        prep: ['ลองบัดกรีอุปกรณ์อิเล็กทรอนิกส์ลงแผ่นปริ้น (PCB) เปล่าๆ', 'ศึกษาหลักการทำงานของตัวต้านทาน คาปาซิเตอร์ และทรานซิสเตอร์'],
+                        career: ['วิศวกรอิเล็กทรอนิกส์ (Electronics Engineer)', 'วิศวกรออกแบบชิป (IC Design Engineer)'],
+                        tech: ['Altium Designer', 'Eagle', 'SPICE (จำลองวงจร)'],
+                        portfolio: ['บอร์ดวงจรพิมพ์ (PCB) ที่ออกแบบลายปริ้นเองในคอมและสั่งทำ'],
+                        future: 'การแข่งขันกันผลิตชิปขั้นสูงขนาดเล็กลงเรื่อยๆ (น้อยกว่า 2 นาโนเมตร) และชิปประมวลผล AI',
+                        aiImpact: { replaced: 'การลากเส้นเชื่อมสายไฟบนบอร์ด (PCB Routing) แบบพื้นฐานที่ไม่ซับซ้อน', augmented: 'AI ซอฟต์แวร์ช่วยวิศวกรออกแบบวงจรระดับนาโนและจัดวางทรานซิสเตอร์พันล้านตัวในพื้นที่จำกัดให้เกิดความร้อนน้อยที่สุด (AI in IC Design)' }
+                    },
+                    { 
+                        id: 'elec-control', title: 'ระบบควบคุม (Control Systems)', 
+                        desc: 'ออกแบบการควบคุมเครื่องจักรกลอัตโนมัติ (PID Controller), ระบบ Automation ในโรงงาน',
+                        overview: 'ใช้คณิตศาสตร์ประยุกต์และทฤษฎีการควบคุม เพื่อทำให้เครื่องจักร มอเตอร์ หรือหุ่นยนต์เคลื่อนที่ได้เป๊ะตามเป้าหมายที่สั่งการ โดยไม่มีการแกว่ง (Overshoot) ไม่ช้าหรือเร็วไป',
+                        prep: ['เขียนโปรแกรม Arduino ควบคุมมอเตอร์ให้หยุดตรงจุด หรือทำไฟกระพริบ', 'ทำความเข้าใจหลักการทำงานแบบมี Feedback Loop'],
+                        career: ['วิศวกรระบบควบคุม (Control Engineer)', 'วิศวกรระบบอัตโนมัติ (Automation Engineer)'],
+                        tech: ['MATLAB/Simulink', 'PLC Programming', 'SCADA'],
+                        portfolio: ['โปรเจกต์หุ่นยนต์เดินตามเส้น หุ่นยนต์ปรับสมดุล หรือระบบสมาร์ทฟาร์ม'],
+                        future: 'การผสาน AI เข้ากับ Control Loop แบบดั้งเดิม เพื่อให้ระบบควบคุมปรับตัวได้เอง',
+                        aiImpact: { replaced: 'การจูนพารามิเตอร์แบบลองผิดลองถูก (Manual PID Tuning) ในสถานการณ์มาตรฐาน', augmented: 'AI เข้ามายกระดับเป็นระบบควบคุมแบบปรับตัว (Adaptive AI Control) ปรับเปลี่ยนค่าการคุมเครื่องจักรตามสภาพแวดล้อมหน้างานได้เองตลอดเวลา' }
+                    },
+                    { 
+                        id: 'elec-telecom', title: 'โทรคมนาคม (Telecommunications)', 
+                        desc: 'ทฤษฎีแม่เหล็กไฟฟ้า การประมวลผลสัญญาณโครงข่ายมือถือ 5G/6G และสายไฟเบอร์',
+                        overview: 'ศาสตร์แห่งคลื่นวิทยุ เสาสัญญาณ ดาวเทียม การบีบอัดข้อมูล (Signal Processing) และระบบอินเทอร์เน็ตไฟเบอร์ เพื่อเชื่อมต่อการสื่อสารไร้สายความเร็วสูงทั่วโลก',
+                        prep: ['ศึกษาเรื่องคลื่นแม่เหล็กไฟฟ้า ความถี่ และแบนด์วิดท์', 'ติดตามเทคโนโลยี 5G/6G และเครือข่ายดาวเทียม Starlink'],
+                        career: ['วิศวกรโทรคมนาคม (RF Engineer)', 'วิศวกรเครือข่ายระบบ (Network Engineer)'],
+                        tech: ['Cisco Packet Tracer', 'MATLAB', 'Python'],
+                        portfolio: ['โปรเจกต์การส่งสัญญาณวิทยุ การสร้างเสาสัญญาณจำลอง (Antenna)'],
+                        future: 'เครือข่ายอินเทอร์เน็ตระดับ 6G การสื่อสารผ่านอินเทอร์เน็ตดาวเทียมวงโคจรต่ำทั่วโลก',
+                        aiImpact: { replaced: 'การวิเคราะห์สัญญาณแทรกซ้อน (Noise/Interference) ขั้นพื้นฐาน', augmented: 'AI ถูกใช้จัดการและปรับทิศทางคลื่น 5G/6G (Smart Beamforming) ไปหาอุปกรณ์ผู้ใช้งานโดยตรงเพื่อลดจุดอับสัญญาณแบบอัตโนมัติ' }
+                    }
+                ],
+                uniTimeline: [
+                    { id: 'ปี 1', desc: 'เรียนรู้ฟิสิกส์พื้นฐาน การเขียนโปรแกรมเบื้องต้น และเริ่มเรียนวิชาการวิเคราะห์วงจร (Circuit Analysis) อันหนักหน่วง' },
+                    { id: 'ปี 2', desc: 'ลงลึกวิชาแม่เหล็กไฟฟ้า (Electromagnetics), เครื่องจักรกลไฟฟ้า (Electric Machinery), และวงจรอิเล็กทรอนิกส์' },
+                    { id: 'ปี 3', desc: 'แยกสายเรียนเจาะลึกระบบควบคุม ระบบไฟฟ้ากำลัง หรือโทรคมนาคม ตามสาขาที่สนใจ และออกฝึกงานภาคฤดูร้อน' },
+                    { id: 'ปี 4', desc: 'ทำโปรเจกต์จบที่บูรณาการความรู้สร้างระบบจริง และเตรียมตัวสอบใบประกอบวิชาชีพ กว.' }
+                ],
+                techStack: [
+                    '<strong>โปรแกรมการวิเคราะห์และจำลอง:</strong> MATLAB/Simulink, AutoCAD Electrical',
+                    '<strong>เครื่องมือเฉพาะทาง:</strong> Altium Designer (PCB), ETAP (Power Systems)'
+                ],
+                license: '<strong>บังคับอย่างเข้มงวด:</strong> ในสาย "ไฟฟ้ากำลัง" และ "ไฟฟ้าสื่อสาร" ต้องมีใบ กว.',
+                megaTrend: 'โครงข่ายไฟฟ้าอัจฉริยะ (Smart Grids), ระบบกักเก็บพลังงาน/V2G, Semiconductor / IC Design',
+                salary: { junior: '28,000 - 45,000 ฿', senior: '50,000 - 90,000 ฿', manager: '100,000 - 160,000+ ฿', topTier: 'วิศวกรออกแบบชิป (IC Design Engineer), ผู้เชี่ยวชาญระบบ Automation ขั้นสูง' },
+                compareScores: { math: 5, physics: 5, coding: 3, salary: 4, difficulty: 5 },
+                skillTree: [
+                    { category: 'ไฟฟ้ากำลัง & พลังงาน', items: ['High Voltage Design', 'ETAP Software', 'Renewable Integration'] },
+                    { category: 'อิเล็กทรอนิกส์ & ฮาร์ดแวร์', items: ['การออกแบบลายวงจร PCB', 'Altium', 'Microcontrollers'] },
+                    { category: 'ระบบควบคุมอุตสาหกรรม', items: ['โปรแกรมควบคุม PLC', 'MATLAB/Simulink', 'SCADA System'] }
+                ],
+                universities: ['สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง (KMITL)', 'มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ (KMUTNB)', 'จุฬาลงกรณ์มหาวิทยาลัย', 'มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (KMUTT)'],
+                tcas: ['TGAT', 'TPAT3', 'A-Level คณิตศาสตร์ 1', 'A-Level ฟิสิกส์'],
+                portfolio: [
+                    'โครงงานวงจรไฟฟ้า/อิเล็กทรอนิกส์ที่ออกแบบแผงวงจร (PCB) และบัดกรีลงบอร์ดด้วยตนเอง',
+                    'โปรเจกต์สมาร์ทโฮม ระบบ IoT ควบคุมด้วยไมโครคอนโทรลเลอร์'
+                ],
+                careerPath: ['วิศวกรหน้างาน/ผู้ออกแบบ', 'วิศวกรไฟฟ้าระดับอาวุโส', 'หัวหน้าโปรเจกต์ (Principal / Lead)', 'ผู้อำนวยการฝ่ายวิศวกรรม'],
+                careerOptions: [
+                    { role: 'วิศวกรไฟฟ้ากำลัง (Power Engineer)', desc: 'คำนวณและออกแบบระบบจ่ายไฟ หม้อแปลง สวิตช์เกียร์ ในอาคารขนาดใหญ่' },
+                    { role: 'วิศวกรระบบควบคุมอัตโนมัติ (Automation Engineer)', desc: 'เขียนโปรแกรมควบคุมเครื่องจักรสายพาน (PLC/SCADA) ในโรงงาน' }
+                ],
+                workplaces: ['หน่วยงานรัฐวิสาหกิจ (กฟผ., กฟน., กฟภ.)', 'บริษัทผู้ให้บริการโทรคมนาคม (AIS, True)', 'โรงงานผลิตชิ้นส่วนอิเล็กทรอนิกส์ (WD, Delta)'],
+                furtherStudy: ['ปริญญาโท วิศวกรรมพลังงานทดแทนและสมาร์ทกริด', 'การจัดการวิศวกรรม (Engineering Management)'],
+                aiImpact: {
+                    risk: 2,
+                    replaced: 'งานตรวจสอบวงจรระดับพื้นฐาน และการคำนวณขนาดสายไฟตามตารางมาตรฐานเป๊ะๆ',
+                    augmented: 'AI จะเข้ามาพยากรณ์ปริมาณความต้องการใช้ไฟฟ้าบน Smart Grid แต่งานที่ต้องลงพื้นที่เซ็นรับรองแบบยังต้องมีมนุษย์',
+                    skills: ['Smart Grid Data Analysis', 'Power Electronics', 'BMS']
+                }
+            },
+            {
+                id: 'industrial', name: 'วิศวกรรมอุตสาหการ', subtitle: 'Industrial Engineering (IE)',
+                icon: 'ph-factory', color: 'bg-indigo-500', lightColor: 'bg-indigo-50', textColor: 'text-indigo-600', hoverBorder: 'hover:border-indigo-500',
+                quote: '"นักวิเคราะห์ผู้ออกแบบและจัดระเบียบระบบ เพื่อกำจัดความสูญเปล่า สร้างกำไรสูงสุด"',
+                preparation: ['เน้นวิชาคณิตศาสตร์เรื่องสถิติและความน่าจะเป็น (สำคัญมาก)', 'ฝึกใช้งาน Excel ฟังก์ชันพื้นฐานถึงระดับกลาง (VLOOKUP, Pivot Table) เพราะได้ใช้แน่นอน', 'ฝึกการคิดวิเคราะห์แบบเป็นระบบ (Systems Thinking) และการหาทางออกที่ประหยัดเวลา/คุ้มค่าที่สุดในชีวิตประจำวัน'],
+                subDisciplines: [
+                    { 
+                        id: 'ie-or', title: 'การวิจัยดำเนินงาน (Operations Research)', 
+                        desc: 'ใช้คณิตศาสตร์และสถิติขั้นสูงหาจุดสมดุลที่ดีที่สุด (Optimization)',
+                        overview: 'วิชาแห่งการหาจุดที่คุ้มค่าที่สุด (Optimization) เช่น ต้องจัดเส้นทางรถส่งของอย่างไรให้ใช้น้ำมันน้อยที่สุด การจัดตารางกะพนักงาน หรือการทำโปรโมชั่นที่ให้ได้กำไรสูงสุดภายใต้ข้อจำกัดที่มี',
+                        prep: ['ทำโจทย์ปัญหาแนว Optimization หรือการจัดสรรทรัพยากรในวิชาคณิตศาสตร์', 'ฝึกการใช้ตรรกะตัวเลขแก้ปัญหาในชีวิตประจำวัน'],
+                        career: ['นักวิเคราะห์การดำเนินงาน (OR Analyst)', 'ที่ปรึกษาธุรกิจ (Management Consultant)'],
+                        tech: ['Excel Solver', 'Python (PuLP / Gurobi)', 'Lingo'],
+                        portfolio: ['โครงงานคณิตศาสตร์ประยุกต์ในการแก้ปัญหาโลจิสติกส์หรือเพิ่มยอดขาย'],
+                        future: 'เข้ากันได้ดีเยี่ยมกับ Machine Learning เพราะแก่นของ AI ก็คือ Optimization',
+                        aiImpact: { replaced: 'การใช้ Excel Solver แบบง่ายสำหรับตัวแปรจำนวนน้อยๆ (Linear Programming แบบพื้นฐาน)', augmented: 'ผสาน AI เข้ากับ OR Algorithm เพื่อรัน Optimization แก้ปัญหาเส้นทางโลจิสติกส์ร่วมกับข้อมูลหลักล้านแถวแบบ Real-time' }
+                    },
+                    { 
+                        id: 'ie-quality', title: 'วิศวกรรมคุณภาพ (Quality Engineering)', 
+                        desc: 'การควบคุมของเสียด้วยหลักสถิติ (Statistical Process Control), การใช้หลัก Lean Six Sigma',
+                        overview: 'วิเคราะห์ข้อมูลและตัวเลขสถิติอย่างละเอียด เพื่อหาสาเหตุรากเหง้าของปัญหา (Root Cause) และปรับปรุงกระบวนการไม่ให้มีสินค้าตกมาตรฐานหรือมีตำหนิหลุดไปถึงมือลูกค้า',
+                        prep: ['เรียนรู้หลักการ PDCA (Plan-Do-Check-Act)', 'ศึกษาความหมายและการประยุกต์ใช้ค่าทางสถิติ เช่น Mean, SD'],
+                        career: ['วิศวกรควบคุมคุณภาพ (QA/QC Engineer)', 'ผู้เชี่ยวชาญด้านคุณภาพ (Six Sigma Black Belt)'],
+                        tech: ['Minitab', 'Power BI', 'JMP'],
+                        portfolio: ['รายงานโครงงานวิทยาศาสตร์ที่มีกระบวนการทดสอบสมมติฐานทางสถิติที่ชัดเจน'],
+                        future: 'การใช้ AI Computer Vision มาตรวจสอบตำหนิรอยขีดข่วนของชิ้นงานแทนสายตาคน',
+                        aiImpact: { replaced: 'การใช้คนนั่งสุ่มตรวจหอยขีดข่วนชิ้นงานบนสายพานด้วยสายตา (Visual Inspection) หรือการสุ่มวัดขนาด', augmented: 'AI Computer Vision ตรวจสอบตำหนิของชิ้นงาน 100% ครบทุกชิ้นด้วยความเร็วสูงกว่ามนุษย์ วิศวกรจะขยับไปออกแบบกระบวนการป้องกันปัญหาแทน' }
+                    },
+                    { 
+                        id: 'ie-supply', title: 'การจัดการโซ่อุปทาน (Supply Chain & Logistics)', 
+                        desc: 'บริหารจัดการตั้งแต่การซื้อวัตถุดิบ การจัดเก็บคลังสินค้า (Inventory) ถึงมือลูกค้า',
+                        overview: 'ดูแลภาพรวมการไหลเวียนของธุรกิจตั้งแต่ การสั่งซื้อวัตถุดิบ ผลิต จัดเก็บในคลัง และขนส่ง เพื่อให้ต้นทุนรวมต่ำที่สุด แต่ลูกค้าได้รับของตรงเวลา',
+                        prep: ['ศึกษาขั้นตอนการทำงานของธุรกิจขนส่งและอีคอมเมิร์ซ', 'เล่นเกมแนวบริหารจัดการทรัพยากร (Resource Management)'],
+                        career: ['นักวิเคราะห์โซ่อุปทาน (Supply Chain Analyst)', 'วิศวกรโลจิสติกส์'],
+                        tech: ['SAP / ระบบ ERP', 'Arena (Simulation)'],
+                        portfolio: ['การประกวดแผนธุรกิจ แผนจัดการคลังสินค้าจำลอง'],
+                        future: 'การใช้ AI ช่วยวิเคราะห์เทรนด์ตลาดเพื่อสั่งวัตถุดิบล่วงหน้า (AI Demand Forecasting)',
+                        aiImpact: { replaced: 'การนับสต็อกแบบแมนนวล และการตั้งค่าสั่งซื้อของเติมคลังแบบคงที่ตามรอบระยะเวลา (Fixed Reorder Point)', augmented: 'AI ทำนายยอดขายล่วงหน้า (Demand Forecasting) และสั่งของเข้าคลังอัตโนมัติก่อนของจะขาด โดยวิเคราะห์จากฤดูกาล สภาพอากาศ และเทรนด์ Social Media' }
+                    },
+                    { 
+                        id: 'ie-safety', title: 'ความปลอดภัยและการยศาสตร์ (Safety & Ergonomics)', 
+                        desc: 'ออกแบบพื้นที่ทำงานและสายพานให้สอดคล้องกับสรีระมนุษย์',
+                        overview: 'การคำนวณและออกแบบความสูงของโต๊ะประกอบชิ้นงาน ท่าทางการยกของ และระบบไฟส่องสว่าง เพื่อลดอุบัติเหตุ และโรคจากการทำงาน (Ergonomics)',
+                        prep: ['ศึกษาเรื่องการยศาสตร์ (Ergonomics) เบื้องต้น', 'อ่านข่าวและกรณีศึกษาเกี่ยวกับความปลอดภัย อุบัติเหตุในโรงงาน'],
+                        career: ['วิศวกรความปลอดภัย (Safety Engineer)', 'วิศวกรปรับปรุงกระบวนการทำงาน'],
+                        tech: ['AutoCAD', 'Ergonomics Assessment Tools'],
+                        portfolio: ['โครงงานประดิษฐ์เพื่อสุขภาพ หรือลดการบาดเจ็บจากการทำงาน'],
+                        future: 'การใช้กล้องวงจรปิด AI ตรวจจับพนักงานที่ไม่ปฏิบัติตามกฎความปลอดภัย',
+                        aiImpact: { replaced: 'การใช้ จป. เดินตรวจตราจับผิดความปลอดภัยหน้างานตลอดเวลา', augmented: 'กล้องวงจรปิด AI แจ้งเตือนผ่านระบบทันทีเมื่อเห็นคนไม่ใส่หมวกนิรภัย เดินเข้าเขตอันตราย หรือมีท่าทางยกของที่ผิดหลักสรีระซึ่งอาจทำกระดูกสันหลังบาดเจ็บ' }
+                    }
+                ],
+                uniTimeline: [
+                    { id: 'ปี 1', desc: 'เรียนรู้พื้นฐานวิศวกรรมทั่วไป แคลคูลัส ฟิสิกส์ และทำความเข้าใจพื้นฐานวัสดุวิศวกรรม (Engineering Materials)' },
+                    { id: 'ปี 2', desc: 'เน้นเรียนวิชาสถิติและความน่าจะเป็นอย่างหนัก (Statistics) กระบวนการผลิต และวิชาเศรษฐศาสตร์วิศวกรรม (Engineering Economy)' },
+                    { id: 'ปี 3', desc: 'เรียน Operations Research, การศึกษาการทำงาน (Work Study), การวางแผนควบคุมการผลิต และออกฝึกงานในโรงงานหรือฝ่ายธุรกิจ' },
+                    { id: 'ปี 4', desc: 'เรียนการออกแบบผังโรงงาน (Plant Layout), ซัปพลายเชน, ประเมินความคุ้มค่าโครงการ และทำโปรเจกต์ปรับปรุงกระบวนการ' }
+                ],
+                techStack: [
+                    '<strong>เครื่องมือข้อมูลทางธุรกิจ (Data & BI):</strong> Excel (Advance/Macro), Power BI, Tableau, Python (Pandas)',
+                    '<strong>โปรแกรมจำลองโรงงาน (Simulation):</strong> Arena, FlexSim',
+                    '<strong>ระบบจัดการองค์กร (ERP):</strong> SAP, Oracle'
+                ],
+                license: '<strong>มีความจำเป็น:</strong> ใบ "กว. อุตสาหการ" จำเป็นในการเซ็นผังโรงงาน แต่มักจะเน้นใบ Certificate อย่าง PMP หรือ Lean Six Sigma (Black Belt) ควบคู่ด้วย',
+                megaTrend: 'โรงงานอุตสาหกรรม 4.0 สู่ 5.0, แฝดดิจิทัลโรงงาน (Digital Twin), ระบบจัดการโซ่อุปทานที่ขับเคลื่อนด้วย Data และ AI',
+                salary: { junior: '28,000 - 45,000 ฿', senior: '50,000 - 90,000 ฿', manager: '90,000 - 150,000+ ฿', topTier: 'ที่ปรึกษาองค์กรธุรกิจชั้นนำระดับโลก (Management Consultant/MBB), Data Analyst ฝ่ายโซ่อุปทาน' },
+                compareScores: { math: 4, physics: 3, coding: 3, salary: 4, difficulty: 3 },
+                skillTree: [
+                    { category: 'การวิเคราะห์ข้อมูลและธุรกิจ', items: ['Excel ระดับสูง', 'Power BI / Tableau', 'SQL / Python (Pandas)'] },
+                    { category: 'การจำลองและจัดสรรระบบ', items: ['โปรแกรม Arena / FlexSim', 'Operations Research (OR)'] },
+                    { category: 'การจัดการโครงการและคุณภาพ', items: ['ใช้งาน SAP / ERP', 'Lean Six Sigma', 'PMP'] }
+                ],
+                universities: ['จุฬาลงกรณ์มหาวิทยาลัย', 'สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง', 'มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (KMUTT)', 'มหาวิทยาลัยธรรมศาสตร์'],
+                tcas: ['TGAT', 'TPAT3 (ความถนัดวิศวะ)', 'A-Level คณิตศาสตร์ 1', 'A-Level ฟิสิกส์'],
+                portfolio: [
+                    'โครงงานนำหลัก 5ส หรือ Lean ไปปรับปรุงกระบวนการในโรงเรียน',
+                    'สร้าง Dashboard นำเสนอข้อมูลสถิติยอดขายที่จัดทำด้วย Power BI หรือ Excel ขั้นสูง'
+                ],
+                careerPath: ['วิศวกรกระบวนการผลิต (Process Engineer)', 'ผู้จัดการฝ่ายปฏิบัติการ/คุณภาพ (Operations/QC Manager)', 'ผู้อำนวยการฝ่ายซัปพลายเชน', 'รองประธานกรรมการบริหาร (VP Operations)'],
+                careerOptions: [
+                    { role: 'วิศวกรวางแผนการผลิต (Production Planner)', desc: 'วิเคราะห์ยอดสั่งซื้อและจัดการตารางผลิต ลำดับงาน ให้สายพานไม่หยุดชะงัก' },
+                    { role: 'นักวิเคราะห์ข้อมูลและโซ่อุปทาน (Supply Chain / Data Analyst)', desc: 'ดูแลคลังสินค้า การจัดซื้อวัตถุดิบ ให้มีต้นทุนต่ำที่สุด' }
+                ],
+                workplaces: ['โรงงานผลิตสินค้าอุปโภคบริโภคขนาดใหญ่และยานยนต์ (FMCG)', 'บริษัทขนส่ง โลจิสติกส์ และคลังสินค้า (Shopee, Flash, DHL)', 'ธุรกิจอีคอมเมิร์ซ ธนาคาร การค้าปลีก', 'บริษัทที่ปรึกษาธุรกิจ (Management Consulting)'],
+                furtherStudy: ['ปริญญาโท บริหารธุรกิจ (MBA)', 'ปริญญาโท วิศวกรรมระบบโลจิสติกส์และการจัดการโซ่อุปทาน'],
+                aiImpact: {
+                    risk: 3,
+                    replaced: 'การป้อนข้อมูลพยากรณ์ความต้องการ (Demand Forecasting) แบบพื้นฐานใน Excel, การจัดตารางกะพนักงานที่ทำด้วยมือ',
+                    augmented: 'AI จะเข้ามาเป็นเสมือน "สมอง" ในการบริหารคลังสินค้า พยากรณ์เทรนด์แบบ Real-time วิศวกรอุตสาหการจะต้องผันตัวเป็น Data-Driven Engineer',
+                    skills: ['Data Analytics & Visualization ระดับสูง', 'AI in Supply Chain & Inventory Optimization', 'Digital Twin Simulation']
+                }
+            },
+            {
+                id: 'chemical', name: 'วิศวกรรมเคมี', subtitle: 'Chemical Engineering',
+                icon: 'ph-flask', color: 'bg-emerald-500', lightColor: 'bg-emerald-50', textColor: 'text-emerald-600', hoverBorder: 'hover:border-emerald-500',
+                quote: '"นักขยายสเกลปฏิกิริยา เปลี่ยนสารตั้งต้นมูลค่าต่ำ เป็นผลิตภัณฑ์มูลค่ามหาศาล"',
+                preparation: ['ให้ความสำคัญกับวิชาเคมีควบคู่กับคณิตศาสตร์และฟิสิกส์ (ห้ามทิ้งคณิต-ฟิสิกส์เด็ดขาด เพราะวิศวะเคมีเรียนฟิสิกส์เยอะกว่าเคมี)', 'ฝึกเขียนและดุลสมการเคมี ปริมาณสารสัมพันธ์ ให้คล่องแคล่ว', 'ศึกษาเทรนด์โลกด้านพลังงานสะอาด วัสดุศาสตร์ และอุตสาหกรรมปิโตรเคมี'],
+                subDisciplines: [
+                    { 
+                        id: 'chem-process', title: 'การออกแบบกระบวนการ (Process Design)', 
+                        desc: 'ออกแบบท่อ หอกลั่น ถังปฏิกรณ์ และคำนวณสมดุลมวลสาร',
+                        overview: 'หัวใจของวิศวะเคมี คือการออกแบบกระบวนการจากสมการเคมีในหลอดทดลอง (Lab scale) ให้กลายเป็นโรงงานอุตสาหกรรมขนาดใหญ่ (Plant scale) โดยต้องคำนวณความดัน อุณหภูมิ และขนาดอุปกรณ์ให้ปลอดภัย',
+                        prep: ['ทำความเข้าใจการเปลี่ยนแปลงสถานะของสสารและพลังงาน', 'ฝึกฝนโจทย์การคิดคำนวณมวลสารทางเคมี (ปริมาณสารสัมพันธ์) ให้แม่นยำ'],
+                        career: ['วิศวกรกระบวนการ (Process Engineer)', 'วิศวกรออกแบบโรงงาน'],
+                        tech: ['Aspen HYSYS', 'Aspen Plus', 'AutoCAD P&ID'],
+                        portfolio: ['รายงานสมดุลมวลและพลังงาน (Mass and Energy Balance) ของการทดลองเคมีเบื้องต้น'],
+                        future: 'การใช้ AI ประมวลผลและหาสภาวะ (อุณหภูมิ/ความดัน/อัตราการไหล) ที่ดีที่สุดในการเดินเครื่องโรงงานแบบ Real-time',
+                        aiImpact: { replaced: 'การหาค่า Operating Condition ปกติตามคู่มือตายตัว หรือการวาด P&ID เบื้องต้นตามแพทเทิร์น', augmented: 'Digital Twin + AI พยากรณ์และปรับพารามิเตอร์กระบวนการผลิตล่วงหน้าเพื่อรีดประสิทธิภาพ ลดของเสีย และลดการใช้พลังงานสูงสุด' }
+                    },
+                    { 
+                        id: 'chem-petro', title: 'ปิโตรเคมีและพลังงาน (Petrochemicals)', 
+                        desc: 'การกลั่นน้ำมัน แยกก๊าซธรรมชาติ และผลิตพลาสติก',
+                        overview: 'วิศวกรรมที่เกี่ยวข้องกับหอกลั่นน้ำมัน (Refinery) อุตสาหกรรมปิโตรเคมีต้นน้ำไปจนถึงปลายน้ำ เพื่อผลิตเม็ดพลาสติกและโพลิเมอร์คุณภาพสูงสำหรับนำไปขึ้นรูปเป็นสินค้าต่อไป',
+                        prep: ['ศึกษาเรื่องโครงสร้างพันธะไฮโดรคาร์บอนในวิชาเคมีอินทรีย์', 'ติดตามข่าวสารทิศทางพลังงานโลกและราคาปิโตรเลียม'],
+                        career: ['วิศวกรปิโตรเคมี', 'วิศวกรแท่นขุดเจาะ (Reservoir/Drilling Engineer)'],
+                        tech: ['PRO/II', 'MATLAB', 'OLGA'],
+                        portfolio: ['ผลงานหรือบทความที่แสดงความเข้าใจเกี่ยวกับกระบวนการกลั่น หรือแหล่งพลังงาน'],
+                        future: 'ต้องปรับตัวเข้าสู่การเปลี่ยนผ่านสู่พลังงานสะอาด (Energy Transition) เช่น ไฮโดรเจนสีเขียว',
+                        aiImpact: { replaced: 'การใช้คนนั่งเฝ้าหน้าจอมอนิเตอร์ดูกราฟค่าความดันกระบวนการกลั่นปกติในห้อง Control Room', augmented: 'ระบบ Predictive Maintenance ใช้ AI ทำนายล่วงหน้าว่าปั๊ม วาล์ว หรืออุปกรณ์ตัวไหนกำลังจะเสีย ก่อนที่ระบบทั้งโรงงานจะรวน' }
+                    },
+                    { 
+                        id: 'chem-bio', title: 'วิศวกรรมชีวเคมีและอาหาร (Biochemical/Food)', 
+                        desc: 'ควบคุมกระบวนการหมัก (Fermentation) ผลิตวัคซีน หรืออาหาร',
+                        overview: 'ประยุกต์หลักวิศวกรรมเคมีร่วมกับชีววิทยา ควบคุมอุณหภูมิ เชื้อจุลินทรีย์ และเอนไซม์ สำหรับใช้ในสเกลการผลิตอุตสาหกรรมยา วัคซีน เครื่องสำอาง อาหารเสริม และเครื่องดื่ม',
+                        prep: ['ทบทวนวิชาชีววิทยาเรื่องเซลล์ แบคทีเรีย และเอนไซม์', 'ทดลองทำโครงงานเกี่ยวกับการหมักหรือกระบวนการชีวภาพง่ายๆ'],
+                        career: ['วิศวกรชีวเคมี (Biochemical Engineer)', 'วิศวกรกระบวนการอาหาร (Food Engineer)'],
+                        tech: ['Bioreactor Design Tools', 'SuperPro Designer'],
+                        portfolio: ['โครงงานวิทยาศาสตร์ด้านจุลชีววิทยาหรือกระบวนการถนอมอาหารระดับอุตสาหกรรม'],
+                        future: 'การสังเคราะห์โปรตีนทางเลือก (Plant-based / Lab-grown Meat) และเทคโนโลยีการผลิตยาระดับพันธุกรรม (mRNA)',
+                        aiImpact: { replaced: 'การทดลองหาสูตรอาหาร/ยา ด้วยวิธีการผสมแบบสุ่มแล้วจดผลลัพธ์ทีละตัว (Trial & Error แบบเดิม)', augmented: 'AI จำลองโครงสร้างการพับตัวของโปรตีน (เช่น AlphaFold) หรือทำนายคุณสมบัติทางเคมี ช่วยร่นเวลาพัฒนาวัคซีนและยาจาก 10 ปีเหลือไม่กี่เดือน' }
+                    },
+                    { 
+                        id: 'chem-safety', title: 'ความปลอดภัยกระบวนการ (Process Safety)', 
+                        desc: 'วิเคราะห์อันตราย ป้องกันสารเคมีรั่วไหล การระเบิดในโรงงาน',
+                        overview: 'การวิเคราะห์ HAZOP สภาพแวดล้อมแรงดันสูง และอันตรายจากสารเคมีไวไฟ เพื่อออกแบบระบบท่อและวาล์วนิรภัย ป้องกันอุบัติภัยร้ายแรงระดับโรงงาน',
+                        prep: ['ศึกษาคุณสมบัติและสัญลักษณ์อันตรายของสารเคมีแต่ละประเภท', 'เรียนรู้วิธีการอ่านและตีความ Safety Data Sheet (SDS)'],
+                        career: ['วิศวกรความปลอดภัยทางเคมี (Process Safety Engineer)'],
+                        tech: ['PHAST', 'HAZOP Framework'],
+                        portfolio: ['รายงานวิเคราะห์สาเหตุอุบัติเหตุทางอุตสาหกรรม (เช่น กรณีโรงงานระเบิด)'],
+                        future: 'การจำลองอุบัติภัยแบบ 3D ควบคู่ AI เพื่อคาดการณ์รัศมีความเสียหายจากแรงระเบิดล่วงหน้า',
+                        aiImpact: { replaced: 'การเขียนรายงานประเมินความเสี่ยง HAZOP ตามแบบฟอร์มเบื้องต้น', augmented: 'AI สร้างแบบจำลอง 3D Real-time เมื่อเกิดสารเคมีรั่วไหล คำนวณทิศทางลม ความเข้มข้น และแสดงรัศมีเขตอพยพทันทีบนแผนที่ GIS' }
+                    }
+                ],
+                uniTimeline: [
+                    { id: 'ปี 1', desc: 'เรียนปรับความรู้ฟิสิกส์ แคลคูลัส และวิชาเคมีระดับมหาวิทยาลัย (เคมีอินทรีย์, อนินทรีย์, วิเคราะห์)' },
+                    { id: 'ปี 2', desc: 'เจอวิชาที่โหดที่สุดและเป็นหัวใจหลัก: สมดุลมวลสารและพลังงาน (Mass and Energy Balance) และอุณหพลศาสตร์ทางเคมี (Thermodynamics)' },
+                    { id: 'ปี 3', desc: 'เรียนวิชา Unit Operations (หอกลั่น หอดูดซึม), ปรากฏการณ์ถ่ายเท และออกฝึกงานภาคฤดูร้อนในโรงงานหรือแท่นขุดเจาะ' },
+                    { id: 'ปี 4', desc: 'เรียนวิชาควบคุมกระบวนการ (Process Control) และทำโปรเจกต์กลุ่มขนาดใหญ่ คือการออกแบบโรงงานเคมีจำลอง (Plant Design)' }
+                ],
+                techStack: [
+                    '<strong>โปรแกรมจำลองกระบวนการผลิต:</strong> Aspen HYSYS, Aspen Plus (เครื่องมือคู่ชีพ), COMSOL',
+                    '<strong>การอ่านแบบวิศวกรรม:</strong> AutoCAD P&ID (Piping and Instrumentation Diagram)'
+                ],
+                license: '<strong>บังคับตามกฎหมาย:</strong> ใบ (กว.) สาขาเคมี จำเป็นมากสำหรับการออกแบบกระบวนการผลิตและการคุมโรงงานสารเคมี/สารไวไฟ',
+                megaTrend: 'การดักจับและกักเก็บคาร์บอน (CCUS), พลังงานไฮโดรเจนสีเขียว, พลาสติกชีวภาพ (Bioplastics)',
+                salary: { junior: '30,000 - 50,000 ฿', senior: '60,000 - 100,000 ฿', manager: '120,000 - 200,000+ ฿', topTier: 'วิศวกรปิโตรเลียมบนแท่นขุดเจาะ (Offshore), นักวิจัยพัฒนาวัสดุขั้นสูง' },
+                compareScores: { math: 4, physics: 4, coding: 1, salary: 4, difficulty: 5 },
+                skillTree: [
+                    { category: 'การจำลองกระบวนการเคมี', items: ['ใช้ Aspen HYSYS', 'Aspen Plus', 'COMSOL Multiphysics'] },
+                    { category: 'การออกแบบกระบวนการผลิต', items: ['อ่านและเขียนแบบ P&ID', 'Mass/Energy Balance', 'Reactor Design'] },
+                    { category: 'ความปลอดภัยและระบบ', items: ['การวิเคราะห์ HAZOP', 'Process Safety Management (PSM)'] }
+                ],
+                universities: ['จุฬาลงกรณ์มหาวิทยาลัย', 'มหาวิทยาลัยขอนแก่น (KKU)', 'มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (KMUTT)', 'มหาวิทยาลัยมหิดล'],
+                tcas: ['TGAT', 'TPAT3', 'A-Level คณิตศาสตร์ 1', 'A-Level ฟิสิกส์', 'A-Level เคมี'],
+                portfolio: [
+                    'โครงงานวิทยาศาสตร์ด้านเคมีประยุกต์ หรือแบบจำลองการเกิดปฏิกิริยาเคมี',
+                    'แฟ้มสะสมรายงานการทดลองเคมีในห้องปฏิบัติการ (Lab Reports) ที่จดบันทึกเป็นระบบ'
+                ],
+                careerPath: ['วิศวกรกระบวนการผลิต (Process Engineer)', 'วิศวกรกระบวนการอาวุโส (Senior)', 'ผู้จัดการโรงงานหรือผู้จัดการผลิต (Plant Manager)', 'ผู้อำนวยการสายปฏิบัติการทางเคมี'],
+                careerOptions: [
+                    { role: 'วิศวกรกระบวนการผลิต (Process Engineer)', desc: 'ดูแล แก้ปัญหา และปรับปรุงกระบวนการผลิตในโรงงานเคมีให้มีประสิทธิภาพ' },
+                    { role: 'วิศวกรวิจัยและพัฒนา (R&D / R&T Engineer)', desc: 'ค้นคว้าและพัฒนาสูตรวัสดุใหม่ๆ เกล็ดพลาสติกสูตรใหม่ หรือพลังงานทดแทน' }
+                ],
+                workplaces: ['กลุ่มอุตสาหกรรมปิโตรเคมี กลั่นน้ำมัน และพลังงาน (PTTGC, ThaiOil, SCG)', 'อุตสาหกรรมยา เครื่องสำอาง และอาหาร', 'บริษัทผู้ผลิตผลิตภัณฑ์พลาสติก โพลีเมอร์ และสีผสมเคมี'],
+                furtherStudy: ['ปริญญาโท วิศวกรรมวัสดุ (Materials Science)', 'สอบประกาศนียบัตร Process Safety Management (PSM)'],
+                aiImpact: {
+                    risk: 2,
+                    replaced: 'การคำนวณสมดุลมวลและพลังงานเบื้องต้นที่เป็นแพทเทิร์นจำเจ และการทำรายงานตรวจสอบคุณภาพรายวัน',
+                    augmented: 'AI จะเข้ามาทำหน้าที่เป็นสมองกลช่วยคำนวณหาค่าพารามิเตอร์การเดินเครื่องที่ดีที่สุด (Optimization) หรือใช้พยากรณ์ว่าท่อส่งใดกำลังจะเกิดตะกรันอุดตัน',
+                    skills: ['เทคโนโลยีการดักจับคาร์บอน (CCUS)', 'AI Process Optimization', 'Data Science เชิงข้อมูลเคมี']
+                }
+            },
+            {
+                id: 'mechatronics', name: 'วิศวกรรมเมคคาทรอนิกส์', subtitle: 'Mechatronics & Robotics',
+                icon: 'ph-robot', color: 'bg-rose-500', lightColor: 'bg-rose-50', textColor: 'text-rose-600', hoverBorder: 'hover:border-rose-500',
+                quote: '"ศาสตร์บูรณาการ 3 เสาหลัก สร้างเครื่องจักรที่มีสมองและประสาทสัมผัส"',
+                preparation: ['ต้องสามารถบูรณาการความรู้ 3 แกน: ฟิสิกส์คณิตศาสตร์ (เครื่องกล) วงจรไฟฟ้า (ไฟฟ้า) และการเขียนโค้ด (คอม) เข้าด้วยกันได้', 'หาโอกาสประดิษฐ์โครงงานหุ่นยนต์หรือชิ้นงานที่สามารถขยับได้ด้วยมอเตอร์และเซ็นเซอร์', 'เข้าค่ายหุ่นยนต์ หรือแข่งขันโอลิมปิกวิชาการ (สอวน. คอมพิวเตอร์/ฟิสิกส์)'],
+                subDisciplines: [
+                    { 
+                        id: 'meca-robotics', title: 'วิทยาการหุ่นยนต์อุตสาหกรรม (Industrial Robotics)', 
+                        desc: 'การออกแบบ เขียนโปรแกรมสั่งการหุ่นยนต์แขนกล 6 แกน',
+                        overview: 'การออกแบบระบบกลไก การเลือกมอเตอร์ และเขียนโปรแกรม (Teaching) สั่งการแขนกลอุตสาหกรรม (เช่น Fanuc, KUKA) เพื่อใช้ในงานเชื่อม หยิบจับสินค้า หรือจัดเรียงพาเลท',
+                        prep: ['เรียนรู้คณิตศาสตร์เรื่องเวกเตอร์และตรีโกณมิติประยุกต์ (สำคัญต่อการคำนวณข้อต่อแขนกล)', 'ฝึกใช้งานบอร์ดไมโครคอนโทรลเลอร์สั่งมอเตอร์ให้หมุน'],
+                        career: ['วิศวกรหุ่นยนต์ (Robotics Engineer)', 'วิศวกรควบคุมและวางระบบ (Control System Engineer)'],
+                        tech: ['RobotStudio (ABB)', 'Python/C++', 'ROS (Robot Operating System)'],
+                        portfolio: ['การประกอบรถบังคับ แขนกล Arduino หรือชุดคิทหุ่นยนต์สำเร็จรูป'],
+                        future: 'หุ่นยนต์ที่ทำงานร่วมกับมนุษย์โดยไม่ต้องมีกรงเหล็กกั้น (Cobots) จะเข้ามาแทนที่แขนกลยุคเก่า',
+                        aiImpact: { replaced: 'การป้อนพิกัดสั่งงานแขนกลให้หยิบจับของชิ้นเดิมซ้ำๆ (Hard-coded Teaching)', augmented: 'AI ผสานกล้อง 3D Vision กะระยะความลึก สั่งให้แขนกลสามารถหยิบชิ้นส่วนที่กองซ้อนทับกันแบบสุ่มๆ (Random Bin Picking) ได้เอง' }
+                    },
+                    { 
+                        id: 'meca-autonomous', title: 'ระบบอัตโนมัติและยานยนต์ไร้คนขับ', 
+                        desc: 'การพัฒนารถขนส่งอัตโนมัติ (AGV), โดรน, และเซ็นเซอร์รถยนต์',
+                        overview: 'ประยุกต์ใช้เซ็นเซอร์ (LiDAR, Radar) ร่วมกับระบบนำทางและการสร้างแผนที่ (SLAM) เพื่อสร้างพาหนะที่เคลื่อนที่หลบหลีกสิ่งกีดขวางได้เอง ทั้งหุ่นยนต์ในคลังสินค้าและรถยนต์ไร้คนขับ',
+                        prep: ['ศึกษาหลักการทำงานของเซ็นเซอร์วัดระยะทาง (Ultrasonic) และกล้อง', 'ลองเขียนโค้ดสำหรับรถบังคับให้วิ่งหลบสิ่งกีดขวางหรือวิ่งตามเส้น'],
+                        career: ['วิศวกรพัฒนาระบบขับเคลื่อนอัตโนมัติ (Autonomous System Engineer)', 'วิศวกรโดรน (UAV Engineer)'],
+                        tech: ['ROS 2', 'C++', 'SLAM Algorithms'],
+                        portfolio: ['โปรเจกต์หุ่นยนต์หลบหลีกสิ่งกีดขวาง หรือหุ่นยนต์ดูดฝุ่นทำมือ'],
+                        future: 'การใช้ AI (Reinforcement Learning) ขับรถหรือสอนหุ่นยนต์ให้ตัดสินใจในสถานการณ์ที่ซับซ้อน',
+                        aiImpact: { replaced: 'ระบบหุ่นยนต์วิ่งตามเส้นนำทาง (Magnetic tape AGV) แบบเก่าที่เปลี่ยนเส้นทางไม่ได้', augmented: 'ระบบนำทางด้วยภาพอัจฉริยะ (Visual SLAM) ช่วยให้หุ่นยนต์สร้างแผนที่ห้องและหลบหลีกคนเดินตัดหน้าได้เองแบบ Real-time' }
+                    },
+                    { 
+                        id: 'meca-vision', title: 'ระบบการมองเห็นของเครื่องจักร (Machine Vision)', 
+                        desc: 'การใช้กล้องประมวลผลภาพร่วมกับ AI เพื่อคัดแยกชิ้นงาน',
+                        overview: 'การสร้างประสาทสัมผัสทางตาให้กับเครื่องจักร โดยใช้กล้องอุตสาหกรรมถ่ายภาพชิ้นงาน และเขียนโค้ดตรวจสอบรอยขีดข่วน แยกสี หรือแยกรูปร่างของสินค้าความเร็วสูง',
+                        prep: ['ติดตั้ง Python และลองรันโค้ดประมวลผลภาพ (OpenCV) พื้นฐานเพื่อจับใบหน้าจากเว็บแคม', 'ศึกษาคณิตศาสตร์เรื่องเมทริกซ์ที่เกี่ยวกับพิกัดสีภาพ'],
+                        career: ['วิศวกรแมชชีนวิชั่น (Machine Vision Engineer)', 'วิศวกร AI เชิงภาพอุตสาหกรรม'],
+                        tech: ['OpenCV', 'Python', 'Halcon', 'Deep Learning Models'],
+                        portfolio: ['โปรเจกต์ตรวจจับใบหน้า จับการเคลื่อนไหว หรือแยกสีวัตถุเบื้องต้น (ใช้ Python + OpenCV)'],
+                        future: 'กล้อง AI สมัยใหม่ที่สามารถมองเห็นภาพ 3 มิติ (3D Vision)',
+                        aiImpact: { replaced: 'การเขียนโค้ดเช็คภาพตามเงื่อนไขเป๊ะๆ (Rule-based Image Processing เช่น นับพิกเซลความสว่าง) ซึ่งมักรวนเมื่อแสงเปลี่ยน', augmented: 'ใช้ Deep Learning สร้างโมเดลที่สามารถตรวจจับรอยตำหนิที่คาดไม่ถึง หรืออ่านตัวหนังสือที่บิดเบี้ยวพิมพ์ตกหล่น (OCR) ได้แม่นยำสูง' }
+                    },
+                    { 
+                        id: 'meca-bio', title: 'ชีวเมคคาทรอนิกส์ (Biomechatronics)', 
+                        desc: 'แขนขาเทียมอัจฉริยะ (Bionic Limbs), หุ่นยนต์ช่วยผ่าตัด',
+                        overview: 'นำเครื่องจักรมาเชื่อมต่อกับร่างกายมนุษย์ เช่น การอ่านคลื่นสมองหรือคลื่นกระแสไฟฟ้าในกล้ามเนื้อ (EMG) เพื่อสั่งให้มือกลขยับ หรือการสร้างหุ่นยนต์ช่วยผ่าตัดที่ต้องการความแม่นยำ',
+                        prep: ['ศึกษาอนาโตมีและระบบประสาทสั่งการพื้นฐานของมนุษย์ (ชีววิทยา)', 'หาข้อมูลเกี่ยวกับการทำงานของเครื่องมือแพทย์เบื้องต้น'],
+                        career: ['วิศวกรอุปกรณ์การแพทย์อัจฉริยะ', 'วิศวกรวิจัยแขนขาเทียม'],
+                        tech: ['Sensor Signal Processing', '3D Printing'],
+                        portfolio: ['โครงงานชุดพยุงแรง (Exoskeleton) ต้นแบบขนาดเล็ก หรืออวัยวะเทียมพิมพ์ 3 มิติ'],
+                        future: 'อุปกรณ์สวมใส่เชื่อมต่อระบบประสาท (Neural Interface) สำหรับผู้ป่วยอัมพาต',
+                        aiImpact: { replaced: 'การออกแบบข้อต่อเทียมหรือขาเทียมแบบกลไกมาตรฐาน (Passive mechanism) ที่ตั้งค่าไม่ได้', augmented: 'AI ช่วยแปลรหัสสัญญาณคลื่นสมองหรือคลื่นกล้ามเนื้อ (Neural Interface) เปลี่ยนเป็นคำสั่งเคลื่อนไหวให้แขนกลอัจฉริยะขยับนิ้วได้อย่างสมูท' }
+                    }
+                ],
+                uniTimeline: [
+                    { id: 'ปี 1', desc: 'เรียนรู้พื้นฐานของทั้ง 3 ศาสตร์: ฟิสิกส์แคลคูลัส (เครื่องกล), วงจรไฟฟ้าเบื้องต้น, และหัดเขียนโปรแกรม C/C++' },
+                    { id: 'ปี 2', desc: 'เจาะลึก 3 แกนหลักพร้อมกัน: กลศาสตร์ของแข็ง, อุปกรณ์อิเล็กทรอนิกส์พื้นฐาน, และวงจรลอจิกดิจิทัล' },
+                    { id: 'ปี 3', desc: 'บูรณาการผ่านวิชา คิเนมาติกส์หุ่นยนต์ (Kinematics), ไมโครคอนโทรลเลอร์ ระบบควบคุมอัตโนมัติ และออกฝึกงาน' },
+                    { id: 'ปี 4', desc: 'เรียนรู้เทคโนโลยี Machine Vision, เขียน PLC, และทำโครงงานประดิษฐ์ต้นแบบหุ่นยนต์' }
+                ],
+                techStack: [
+                    '<strong>สถาปัตยกรรมซอฟต์แวร์หุ่นยนต์:</strong> ROS (Robot Operating System) - เป็นเครื่องมือแกนกลาง, Python, C++',
+                    '<strong>ระบบจำลองหุ่นยนต์ (Simulation 3D):</strong> Gazebo, Webots, RobotStudio'
+                ],
+                license: '<strong>มีความยืดหยุ่น:</strong> กว. สาขาเมคคาทรอนิกส์ตรงๆ ยังไม่มี นักศึกษาบางแห่งสามารถเลือกยื่นสอบใบ กว. สาขาเครื่องกล หรือ ไฟฟ้า ได้',
+                megaTrend: 'หุ่นยนต์ฮิวแมนนอยด์ (Humanoid Robots), หุ่นยนต์ร่วมปฏิบัติงาน (Cobots), ยานยนต์ไร้คนขับ Level 4-5',
+                salary: { junior: '30,000 - 45,000 ฿', senior: '55,000 - 90,000 ฿', manager: '100,000 - 180,000+ ฿', topTier: 'วิศวกรผู้เขียนสถาปัตยกรรมและอัลกอริทึมให้หุ่นยนต์ (AI/Robotics Algorithm Engineer)' },
+                compareScores: { math: 5, physics: 4, coding: 4, salary: 5, difficulty: 5 },
+                skillTree: [
+                    { category: 'การเขียนโปรแกรมควบคุม', items: ['C++', 'Python', 'ใช้งาน ROS (Robot OS)'] },
+                    { category: 'ฮาร์ดแวร์และอิเล็กทรอนิกส์', items: ['วงจรเซ็นเซอร์ & มอเตอร์', 'Microcontrollers', 'การเขียน PLC'] },
+                    { category: 'ระบบประสาทและ AI เครื่องจักร', items: ['OpenCV (Machine Vision)', 'Deep Learning', 'Kinematics 3D'] }
+                ],
+                universities: ['สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง (KMITL)', 'มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ (KMUTNB)', 'มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (KMUTT)'],
+                tcas: ['TGAT', 'TPAT3 (ความถนัดวิศวะ)', 'A-Level คณิตศาสตร์ 1', 'A-Level ฟิสิกส์'],
+                portfolio: [
+                    'โครงงานประกอบและเขียนโปรแกรมควบคุมหุ่นยนต์แบบขยับได้จริง',
+                    'โครงงาน AI จับภาพใบหน้า (Computer Vision) สั่งให้อุปกรณ์ทำงานตามภาพที่เห็น'
+                ],
+                careerPath: ['วิศวกรหุ่นยนต์/วิศวกรพัฒนาระบบ (Robotics Engineer)', 'วิศวกรระบบอัตโนมัติอาวุโส', 'ผู้จัดการโครงการบูรณาการระบบ (System Integration Lead)', 'ผู้อำนวยการแผนก Robotics & Automation'],
+                careerOptions: [
+                    { role: 'วิศวกรบูรณาการระบบ (System Integration / SI Engineer)', desc: 'นำเอาฮาร์ดแวร์ เครื่องจักรจากหลายค่าย มาประกอบเข้าด้วยกันและเขียนโค้ดให้ทำงานร่วมกัน' },
+                    { role: 'วิศวกรระบบกล้องวิทัศน์ (Machine Vision Engineer)', desc: 'เขียนโปรแกรมประมวลผลภาพ ตรวจสอบคุณภาพสินค้าด้วยกล้อง' }
+                ],
+                workplaces: ['บริษัทผู้ออกแบบและรับเหมาติดตั้งระบบอัตโนมัติ (System Integrators)', 'โรงงานผลิตรถยนต์และชิ้นส่วนยานยนต์ไฟฟ้า (EV)', 'กลุ่มอุตสาหกรรมผู้ผลิตฮาร์ดดิสก์ ชิ้นส่วนอิเล็กทรอนิกส์ (WD, Seagate)'],
+                furtherStudy: ['ปริญญาโท ปัญญาประดิษฐ์และวิทยาการหุ่นยนต์ (AI & Robotics)', 'รับใบ Certification หุ่นยนต์ KUKA, Fanuc, ABB'],
+                aiImpact: {
+                    risk: 2,
+                    replaced: 'งานป้อนพิกัดคำสั่งการเคลื่อนที่ (Teaching) พื้นฐานซ้ำๆ ไปมา หรืองานตรวจสอบคุณภาพด้วยสายตา',
+                    augmented: 'AI วิทัศน์และ Reinforcement Learning ทำให้หุ่นยนต์ "คิดเอง" แต่วิศวกรที่นำซอฟต์แวร์มาประกอบกับเหล็กและมอเตอร์ให้วิ่งได้จริงยังหายาก',
+                    skills: ['Reinforcement Learning', 'Cobots Integration', 'Humanoid Robotics']
+                }
+            },
+            {
+                id: 'environmental', name: 'วิศวกรรมสิ่งแวดล้อม', subtitle: 'Environmental Engineering',
+                icon: 'ph-leaf', color: 'bg-teal-500', lightColor: 'bg-teal-50', textColor: 'text-teal-600', hoverBorder: 'hover:border-teal-500',
+                quote: '"ผู้พิทักษ์ระบบนิเวศ ใช้หลักวิศวกรรมเพื่อความอยู่รอดของเผ่าพันธุ์และธรรมชาติ"',
+                preparation: ['ปูพื้นฐานวิชาเคมี (ความเข้มข้นสาร) ชีววิทยา (จุลินทรีย์) และฟิสิกส์ (ของไหล) ให้แน่น', 'ติดตามปัญหาและข่าวสารสภาพแวดล้อม ภาวะโลกร้อน (Global Warming) และมลพิษ', 'ฝึกฝนทักษะการนำเสนอ การเขียนรายงาน และการสื่อสารเรื่องความยั่งยืนให้ผู้อื่นเข้าใจง่าย'],
+                subDisciplines: [
+                    { 
+                        id: 'env-water', title: 'วิศวกรรมน้ำและน้ำเสีย (Water & Wastewater)', 
+                        desc: 'การออกแบบระบบผลิตน้ำประปาเมือง และการออกแบบบ่อบำบัดน้ำเสียโรงงาน',
+                        overview: 'รับผิดชอบการออกแบบกระบวนการผลิตน้ำประปา และใช้หลักการทางชีวภาพ (เพาะเลี้ยงจุลินทรีย์) เพื่อบำบัดน้ำเสียอุตสาหกรรมให้กลับมาสะอาดก่อนปล่อยทิ้ง',
+                        prep: ['ศึกษาค่าพารามิเตอร์คุณภาพของน้ำ (เช่น BOD, COD, DO, pH)', 'ทำโครงงานเครื่องกรองน้ำทำมือ'],
+                        career: ['วิศวกรระบบน้ำและน้ำเสีย (Wastewater Engineer)', 'วิศวกรสุขาภิบาล (Sanitary Engineer)'],
+                        tech: ['AutoCAD', 'WaterCAD', 'BioWin (จำลองระบบบำบัด)'],
+                        portfolio: ['โครงงานออกแบบเครื่องกรองน้ำ หรือระบบบำบัดน้ำเสียระดับครัวเรือน'],
+                        future: 'การบำบัดน้ำเสียด้วยเทคโนโลยีขั้นสูงจนกลายเป็นน้ำดื่มบริสุทธิ์ (Water Reuse)',
+                        aiImpact: { replaced: 'การใช้คนตักเก็บตัวอย่างน้ำเสียมาวิเคราะห์หาค่าพื้นฐานในแล็บประจำวัน', augmented: 'ระบบเซ็นเซอร์ IoT ประเมินคุณภาพน้ำและส่งข้อมูลให้ AI พยากรณ์แนวโน้ม สั่งปรับลด-เพิ่มปริมาณการเติมสารเคมีบำบัดแบบอัตโนมัติ' }
+                    },
+                    { 
+                        id: 'env-air', title: 'คุณภาพอากาศและมลพิษ (Air Quality)', 
+                        desc: 'การออกแบบระบบกรองอากาศ ดักจับมลพิษจากปล่องควันโรงงาน',
+                        overview: 'คำนวณแบบจำลองการกระจายตัวของมลพิษในอากาศเมื่อถูกลมพัด และออกแบบอุปกรณ์อุตสาหกรรมดักจับฝุ่นควัน ก๊าซพิษ ก่อนปล่อยออกจากปล่อง',
+                        prep: ['ศึกษาปฏิกิริยาเคมีและการเกิดก๊าซเรือนกระจก', 'หาข้อมูลเรื่องฝุ่น PM 2.5 แหล่งกำเนิด'],
+                        career: ['วิศวกรควบคุมคุณภาพอากาศ', 'นักวิเคราะห์ข้อมูลและแบบจำลองมลพิษทางอากาศ'],
+                        tech: ['AERMOD', 'QGIS / ArcGIS'],
+                        portfolio: ['โปรเจกต์ประกอบเครื่องวัดฝุ่น PM 2.5 ด้วยเซ็นเซอร์ Arduino'],
+                        future: 'เซ็นเซอร์ IoT ตรวจวัดคุณภาพอากาศทุกจุดทั่วเมืองซึ่งเชื่อมโยงตัวเลขเข้าฐานข้อมูล Cloud',
+                        aiImpact: { replaced: 'การคำนวณสมการทิศทางการกระจายตัวของมลพิษด้วยมือหรือสเปรดชีตง่ายๆ', augmented: 'AI สร้างโมเดลจำลองทิศทางลมและพยากรณ์การก่อตัวของฝุ่น PM2.5 ล่วงหน้าระดับเมือง นำไปสู่การแจ้งเตือนประชาชนได้อย่างแม่นยำ' }
+                    },
+                    { 
+                        id: 'env-waste', title: 'การจัดการกากของเสีย (Solid & Hazardous Waste)', 
+                        desc: 'ออกแบบหลุมฝังกลบขยะพิษ และเทคโนโลยีโรงไฟฟ้าพลังงานขยะ',
+                        overview: 'วิศวกรรมด้านการจัดเก็บ คัดแยก รีไซเคิล และทำลายขยะอุตสาหกรรม (โดยเฉพาะขยะสารเคมีอันตรายและขยะติดเชื้อ) ทั้งการออกแบบหลุมฝังกลบและเตาเผา',
+                        prep: ['เริ่มจากการฝึกคัดแยกขยะในบ้านและโรงเรียนอย่างเป็นระบบ', 'ศึกษาแนวคิดระบบเศรษฐกิจหมุนเวียน (Circular Economy)'],
+                        career: ['วิศวกรกำจัดกากอุตสาหกรรม', 'วิศวกรโรงไฟฟ้าพลังงานขยะ (Waste-to-Energy Engineer)'],
+                        tech: ['GIS Tools (หาพื้นที่ฝังกลบ)', 'AutoCAD Civil 3D'],
+                        portfolio: ['โครงงานการแปลงขยะพลาสติกเป็นพลังงาน/สิ่งของ รณรงค์เศรษฐกิจหมุนเวียน'],
+                        future: 'เทคโนโลยีการย่อยสลายขยะพลาสติกด้วยเอนไซม์หรือแบคทีเรียวิศวกรรมพันธุกรรม',
+                        aiImpact: { replaced: 'การใช้คนยืนแยกประเภทขยะกระดาษ/พลาสติก/แก้ว บนสายพานในโรงงานรีไซเคิล', augmented: 'หุ่นยนต์แขนกลติดกล้อง AI (AI-powered sorting) ประมวลผลและคัดแยกขยะรีไซเคิลได้รวดเร็วกว่ามนุษย์ 2 เท่า โดยวิศวกรทำหน้าที่ดูแลระบบเซ็นเซอร์' }
+                    },
+                    { 
+                        id: 'env-climate', title: 'สภาพภูมิอากาศ (Climate & Sustainability)', 
+                        desc: 'การประเมินคาร์บอนฟุตพริ้นท์ และทำรายงานผลกระทบสิ่งแวดล้อม (EIA)',
+                        overview: 'สายงานที่กำลังมาแรงที่สุด คำนวณคาร์บอนเครดิต ประเมินวัฏจักรชีวิตของผลิตภัณฑ์ (LCA) และวิเคราะห์ว่าโครงการก่อสร้างใหม่จะกระทบธรรมชาติอย่างไร',
+                        prep: ['ทำความเข้าใจเรื่อง Carbon Footprint และ Carbon Credit เบื้องต้น', 'อ่านบทความรายงานขององค์กรระดับโลกด้านโลกร้อนอย่าง IPCC'],
+                        career: ['ที่ปรึกษาด้านความยั่งยืนองค์กร (Corporate ESG Consultant)', 'ผู้ประเมินและจัดทำรายงาน EIA/EHIA'],
+                        tech: ['SimaPro / GaBi (ประเมิน LCA)', 'Excel (ระดับสูง)'],
+                        portfolio: ['การทำบันทึกและรณรงค์ลดคาร์บอนฟุตพริ้นท์ในโรงเรียนหรือระดับส่วนตัว'],
+                        future: 'ตลาดยุโรปและอเมริกาจะบังคับใช้ภาษีคาร์บอนอย่างเข้มข้น ทำให้สินค้าส่งออกทุกชิ้นต้องประเมินคาร์บอน',
+                        aiImpact: { replaced: 'การนั่งกรอกข้อมูลตัวเลขบัญชีคาร์บอนฟุตพริ้นท์เบื้องต้น (Carbon Accounting) ลงใน Excel', augmented: 'ซอฟต์แวร์ AI ช่วยดึงข้อมูลมหาศาลจาก Supply Chain มาประเมินวัฏจักรผลิตภัณฑ์ (LCA) อัตโนมัติ วิศวกรขยับไปเน้นงานวางกลยุทธ์ด้าน ESG' }
+                    }
+                ],
+                uniTimeline: [
+                    { id: 'ปี 1', desc: 'เรียนวิชาพื้นฐานวิศวกรรมทั่วไป ฟิสิกส์ แคลคูลัส ชีววิทยา และเคมีทั่วไป (สำคัญมาก)' },
+                    { id: 'ปี 2', desc: 'เจาะลึกวิชาเฉพาะ: เคมีสำหรับวิศวกรสิ่งแวดล้อม, จุลชีววิทยาประยุกต์, กลศาสตร์ของไหล' },
+                    { id: 'ปี 3', desc: 'เรียนการออกแบบระบบผลิตน้ำประปา การบำบัดน้ำเสียทางชีวภาพ การควบคุมมลพิษ และออกฝึกงาน' },
+                    { id: 'ปี 4', desc: 'เรียนวิชาการจัดการกากอันตราย, การทำรายงานประเมินผลกระทบสิ่งแวดล้อม (EIA) และทำโปรเจกต์' }
+                ],
+                techStack: [
+                    '<strong>ระบบภูมิสารสนเทศ (GIS):</strong> ArcGIS, QGIS (ทำแผนที่กระจายมลพิษ)',
+                    '<strong>ซอฟต์แวร์จำลอง:</strong> EPA SWMM, HEC-RAS, SimaPro (คำนวณ LCA)'
+                ],
+                license: '<strong>สำคัญมาก:</strong> ต้องสอบ "กว. สิ่งแวดล้อม" และสอบ "ใบผู้ควบคุมระบบบำบัดมลพิษ" เพื่อเซ็นเอกสารให้โรงงาน',
+                megaTrend: 'เศรษฐกิจหมุนเวียน (Circular Economy), ตลาดคาร์บอนเครดิต, ที่ปรึกษาความยั่งยืน ESG',
+                salary: { junior: '25,000 - 40,000 ฿', senior: '45,000 - 75,000 ฿', manager: '80,000 - 150,000+ ฿', topTier: 'ที่ปรึกษาด้านความยั่งยืนระดับโกลบอล (Global ESG Consultant)' },
+                compareScores: { math: 3, physics: 3, coding: 1, salary: 3, difficulty: 3 },
+                skillTree: [
+                    { category: 'การทำแผนที่และวิเคราะห์ (GIS)', items: ['ใช้งานโปรแกรม ArcGIS', 'QGIS', 'การวิเคราะห์ข้อมูลเชิงพื้นที่'] },
+                    { category: 'การจำลองด้านสิ่งแวดล้อม', items: ['ใช้ EPA SWMM / HEC-RAS', 'ทำแบบจำลองมลพิษอากาศ', 'ใช้ SimaPro (LCA)'] },
+                    { category: 'ข้อกำหนดทางกฎหมายองค์กร', items: ['การร่างรายงาน EIA/EHIA', 'การประเมินคาร์บอนฟุตพริ้นท์', 'มาตรฐาน ISO 14001'] }
+                ],
+                universities: ['มหาวิทยาลัยเกษตรศาสตร์', 'จุฬาลงกรณ์มหาวิทยาลัย', 'มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (KMUTT)', 'มหาวิทยาลัยเชียงใหม่'],
+                tcas: ['TGAT', 'TPAT3', 'A-Level คณิตศาสตร์ 1', 'A-Level เคมี หรือ ชีววิทยา'],
+                portfolio: [
+                    'กรณีศึกษารายงานประเมินผลกระทบสิ่งแวดล้อม (ย่อส่วน) ในชุมชน',
+                    'สิ่งประดิษฐ์และนวัตกรรมเพื่อการอนุรักษ์สิ่งแวดล้อม ลดขยะ ประหยัดพลังงาน'
+                ],
+                careerPath: ['วิศวกรสิ่งแวดล้อมประจำโรงงาน', 'ผู้เชี่ยวชาญ/ที่ปรึกษาด้านสิ่งแวดล้อม', 'ผู้จัดการฝ่ายความยั่งยืน (Sustainability Manager)', 'ผู้อำนวยการด้านความยั่งยืนระดับองค์กร (ESG Director)'],
+                careerOptions: [
+                    { role: 'วิศวกรสิ่งแวดล้อมประจำโรงงาน (Environmental Engineer)', desc: 'ควบคุมระบบบำบัดน้ำเสีย ระบบฟอกอากาศ และเซ็นรายงานผลการปล่อยมลพิษต่อรัฐ' },
+                    { role: 'ที่ปรึกษาด้านความยั่งยืนและคาร์บอน (ESG Consultant)', desc: 'ช่วยองค์กรคำนวณและวางแผนกลยุทธ์ลดคาร์บอนฟุตพริ้นท์ ซื้อขายคาร์บอนเครดิต' }
+                ],
+                workplaces: ['บริษัทที่ปรึกษาด้านสิ่งแวดล้อมและความยั่งยืน', 'กรมควบคุมมลพิษ, การประปา', 'โรงงานอุตสาหกรรมขนาดใหญ่ทุกประเภท'],
+                furtherStudy: ['ปริญญาโท การจัดการสิ่งแวดล้อมและความยั่งยืน', 'อบรมผู้เชี่ยวชาญประเมินวัฏจักรผลิตภัณฑ์ (LCA)'],
+                aiImpact: {
+                    risk: 2,
+                    replaced: 'งานรวบรวมข้อมูลคุณภาพน้ำและอากาศเบื้องต้น และการช่วยร่างเอกสาร EIA บางส่วนตามเทมเพลตมาตรฐาน',
+                    augmented: 'AI ยกระดับการพยากรณ์คุณภาพอากาศ/น้ำ จากข้อมูลดาวเทียม วิศวกรสายนี้จะต้องปรับตัวไปทำงานควบคู่กับ Data มากขึ้น',
+                    skills: ['การวิเคราะห์ข้อมูลตลาดคาร์บอน', 'การใช้ Machine Learning ทำนายสภาพภูมิอากาศ', 'ESG Data Science']
+                }
+            }
+        ];
+
+        // ===== View switching (Dashboard / Sidebar navigation) =====
+        const viewOrder = ['home', 'dna', 'matrix', 'compare', 'explore', 'ai-impact', 'advice', 'credit'];
+
+        function showView(viewId) {
+            if (!viewOrder.includes(viewId)) viewId = 'home';
+
+            document.querySelectorAll('.view-panel').forEach(panel => {
+                panel.classList.toggle('active-view', panel.dataset.viewPanel === viewId);
+            });
+
+            document.querySelectorAll('.side-link[data-view]').forEach(link => {
+                link.classList.toggle('active', link.dataset.view === viewId);
+            });
+
+            const contentArea = document.getElementById('mainContent');
+            if (contentArea) contentArea.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+            window.scrollTo(0, 0);
+
+            closeSidebar();
+        }
+
+        function openSidebar() {
+            document.getElementById('sidebar').classList.add('open');
+            document.getElementById('sidebarOverlay').classList.remove('hidden');
+        }
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('sidebarOverlay').classList.add('hidden');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile sidebar controls
+            document.getElementById('sidebarOpen').addEventListener('click', openSidebar);
+            document.getElementById('sidebarClose').addEventListener('click', closeSidebar);
+            document.getElementById('sidebarOverlay').addEventListener('click', closeSidebar);
+
+            // Close modal when clicking outside
+            document.getElementById('subBranchModal').addEventListener('click', (e) => {
+                if(e.target.id === 'subBranchModal') closeSubModal();
+            });
+
+            // Typing Effect
+            const texts = ["วิศวกรแห่งอนาคต", "วิสัยทัศน์ 2026-2035", "สายไหนเหมาะกับคุณ?"];
+            let textIdx = 0, charIdx = 0, isDeleting = false;
+            const typingEl = document.getElementById('typingText');
+            
+            function type() {
+                const currentText = texts[textIdx];
+                if (isDeleting) {
+                    typingEl.textContent = currentText.substring(0, charIdx - 1);
+                    charIdx--;
+                } else {
+                    typingEl.textContent = currentText.substring(0, charIdx + 1);
+                    charIdx++;
+                }
+
+                let speed = isDeleting ? 40 : 80;
+                if (!isDeleting && charIdx === currentText.length) { speed = 2500; isDeleting = true; }
+                else if (isDeleting && charIdx === 0) { isDeleting = false; textIdx = (textIdx + 1) % texts.length; speed = 500; }
+                setTimeout(type, speed);
+            }
+            setTimeout(type, 1000);
+
+            // Render Grid
+            const grid = document.getElementById('branchGrid');
+            engineeringData.forEach(branch => {
+                const card = document.createElement('div');
+                card.className = `branch-card bg-white rounded-[1.5rem] p-6 border border-slate-200 flex flex-col items-center text-center gap-4 cursor-pointer hover:border-${branch.color.replace('bg-','')}`;
+                card.dataset.id = branch.id;
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+                
+                card.innerHTML = `
+                    <div class="w-16 h-16 rounded-2xl ${branch.lightColor} ${branch.textColor} flex items-center justify-center text-3xl shadow-sm transition-transform duration-300">
+                        <i class="ph-duotone ${branch.icon}"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-lg mb-1 font-heading">${branch.name}</h3>
+                        <p class="text-[0.65rem] text-slate-400 uppercase tracking-widest font-bold">${branch.subtitle}</p>
+                    </div>
+                `;
+                
+                card.addEventListener('click', () => selectBranch(branch.id, card));
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectBranch(branch.id, card); }
+                });
+                grid.appendChild(card);
+            });
+
+            // Render Sidebar Branch Quick List
+            const sidebarBranchList = document.getElementById('sidebarBranchList');
+            engineeringData.forEach(branch => {
+                const link = document.createElement('button');
+                link.className = 'side-branch-link';
+                link.dataset.branchId = branch.id;
+                link.innerHTML = `<i class="ph-duotone ${branch.icon}"></i> ${branch.name}`;
+                link.addEventListener('click', () => {
+                    showView('explore');
+                    const card = grid.querySelector(`.branch-card[data-id="${branch.id}"]`);
+                    if (card) selectBranch(branch.id, card, { scroll: false });
+                    document.querySelectorAll('.side-branch-link').forEach(l => l.classList.remove('active-branch'));
+                    link.classList.add('active-branch');
+                });
+                sidebarBranchList.appendChild(link);
+            });
+
+            // Render Compare Table
+            const compareBody = document.getElementById('compareTableBody');
+            const starCell = (n) => `<div class="flex justify-center text-amber-400 text-sm">${Array.from({length:5}, (_, i) => `<i class="ph-fill ph-star ${i < n ? '' : 'text-slate-200'}"></i>`).join('')}</div>`;
+            compareBody.innerHTML = engineeringData.map(b => `
+                <tr class="hover:bg-slate-50 transition-colors">
+                    <td class="px-5 py-4 font-semibold text-slate-800 flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg ${b.lightColor} ${b.textColor} flex items-center justify-center text-base shrink-0"><i class="ph-duotone ${b.icon}"></i></span>
+                        ${b.name}
+                    </td>
+                    <td class="px-5 py-4">${starCell(b.compareScores.math)}</td>
+                    <td class="px-5 py-4">${starCell(b.compareScores.physics)}</td>
+                    <td class="px-5 py-4">${starCell(b.compareScores.coding)}</td>
+                    <td class="px-5 py-4">${starCell(b.compareScores.salary)}</td>
+                    <td class="px-5 py-4">${starCell(b.compareScores.difficulty)}</td>
+                </tr>
+            `).join('');
+
+            // Render AI Impact Grid
+            const aiGrid = document.getElementById('aiImpactGrid');
+            const aiRiskLabelsGlobal = ['', 'ต่ำมาก', 'ต่ำ', 'ปานกลาง', 'สูง', 'สูงมาก'];
+            aiGrid.innerHTML = engineeringData.map(b => `
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-5 hover:border-blue-400/40 transition-colors">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="w-10 h-10 rounded-xl ${b.color} text-white flex items-center justify-center text-lg shrink-0"><i class="ph-duotone ${b.icon}"></i></span>
+                        <h4 class="text-white font-bold text-sm font-heading">${b.name}</h4>
+                    </div>
+                    <div class="flex items-center gap-1 mb-3">
+                        ${Array.from({length:5}, (_, i) => `<i class="ph-fill ph-star text-sm ${i < b.aiImpact.risk ? 'text-yellow-400' : 'text-slate-700'}"></i>`).join('')}
+                        <span class="text-slate-400 text-xs font-semibold ml-1">ความเสี่ยง: ${aiRiskLabelsGlobal[b.aiImpact.risk]}</span>
+                    </div>
+                    <p class="text-slate-400 text-xs leading-relaxed mb-2"><span class="text-slate-300 font-semibold">AI แทนที่:</span> ${b.aiImpact.replaced}</p>
+                    <p class="text-slate-400 text-xs leading-relaxed">${b.aiImpact.skills.map(s => `<span class="inline-block px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20 text-[0.65rem] font-semibold mr-1 mb-1">${s}</span>`).join('')}</p>
+                </div>
+            `).join('');
+
+            // Initial Select
+            const firstCard = grid.querySelector('.branch-card');
+            if (firstCard) selectBranch(engineeringData[0].id, firstCard, { scroll: false });
+            const firstSideBranch = sidebarBranchList.querySelector('.side-branch-link');
+            if (firstSideBranch) firstSideBranch.classList.add('active-branch');
+
+            // Tabs Logic (Main)
+            document.querySelectorAll('.tab-btn[data-tab]').forEach(btn => {
+                btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+            });
+
+            // Tabs Logic (Modal Sub-discipline)
+            document.querySelectorAll('.sub-tab-btn[data-subtab]').forEach(btn => {
+                btn.addEventListener('click', () => switchSubTab(btn.dataset.subtab));
+            });
+
+            // Activate initial view
+            showView('home');
+        });
+
+        // Inject Data into Main Detail Section
+        function selectBranch(id, cardElement, options = {}) {
+            const { scroll = true } = options;
+
+            document.querySelectorAll('.branch-card').forEach(c => c.classList.remove('active'));
+            cardElement.classList.add('active');
+
+            document.querySelectorAll('.side-branch-link').forEach(l => {
+                l.classList.toggle('active-branch', l.dataset.branchId === id);
+            });
+
+            const data = engineeringData.find(b => b.id === id);
+            if (!data) return;
+
+            const section = document.getElementById('detailSection');
+            
+            // Header
+            const iconEl = document.getElementById('detailIcon');
+            iconEl.className = `w-20 h-20 md:w-24 md:h-24 rounded-[1.25rem] flex items-center justify-center text-5xl shrink-0 ${data.color} text-white shadow-lg transition-all duration-300`;
+            iconEl.innerHTML = `<i class="ph-bold ${data.icon}"></i>`;
+            
+            document.getElementById('detailTitle').textContent = data.name;
+            document.getElementById('detailQuote').textContent = data.quote;
+            document.getElementById('detailSubtitle').textContent = data.subtitle;
+
+            // Tab 1: Overview (Sub-disciplines)
+            document.getElementById('detailCareers').innerHTML = data.subDisciplines.map(sub => `
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 sub-card-hover" onclick="openSubModal('${data.id}', '${sub.id}')" tabindex="0" role="button">
+                    <h5 class="font-bold text-primary mb-2 text-sm flex items-center justify-between">
+                        <span class="flex items-center gap-1"><i class="ph-fill ph-check-circle"></i> ${sub.title}</span>
+                        <i class="ph-bold ph-arrow-right text-slate-400"></i>
+                    </h5>
+                    <p class="text-slate-600 text-xs leading-relaxed pl-5">${sub.desc}</p>
+                </div>
+            `).join('');
+
+            // Tab 2: Roadmap
+            const combinedTimeline = [...highSchoolTimeline, ...data.uniTimeline];
+            document.getElementById('detailRoadmapGrid').innerHTML = combinedTimeline.map((tl, index) => {
+                let cardColor = "bg-slate-50 border-slate-200 hover:border-blue-300";
+                let tagColor = "bg-blue-100 text-blue-600";
+                if(index >= 3 && index <= 5) { cardColor = "bg-indigo-50/50 border-indigo-100 hover:border-indigo-300"; tagColor = "bg-indigo-100 text-indigo-600"; } 
+                else if (index === 6) { cardColor = "bg-emerald-50/50 border-emerald-100 hover:border-emerald-300"; tagColor = "bg-emerald-100 text-emerald-700"; }
+                return `
+                <div class="border rounded-2xl p-4 transition-all hover:-translate-y-1 ${cardColor} min-h-[140px] flex flex-col shadow-sm">
+                    <span class="text-xs font-bold px-2 py-1 rounded-md self-start mb-3 ${tagColor}">${tl.id}</span>
+                    <p class="text-slate-700 text-xs leading-relaxed">${tl.desc}</p>
+                </div>
+            `}).join('');
+
+            document.getElementById('detailCareerPath').innerHTML = data.careerPath.map((step, i) => `
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full ${data.color} text-white flex items-center justify-center text-xs font-bold shrink-0 shadow-sm">${i + 1}</div>
+                    <div class="flex-1 bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm">${step}</div>
+                </div>
+                ${i < data.careerPath.length - 1 ? '<div class="ml-4 w-px h-3 bg-slate-300"></div>' : ''}
+            `).join('');
+
+            // Tab: Preparation
+            document.getElementById('detailPrep').innerHTML = data.preparation.map(p => `
+                <li class="flex gap-3 items-start">
+                    <i class="ph-fill ph-barbell text-indigo-500 text-xl mt-0.5 shrink-0"></i>
+                    <span class="text-slate-700 text-sm leading-relaxed">${p}</span>
+                </li>
+            `).join('');
+
+            // Tab 3: Career & Further Study
+            document.getElementById('detailWorkplaces').innerHTML = data.workplaces.map(p => `<li class="flex gap-3 items-start bg-slate-50 p-3 rounded-xl border border-slate-100"><i class="ph-fill ph-check-circle text-primary text-lg mt-0.5 shrink-0"></i><span class="text-slate-700 text-sm leading-relaxed">${p}</span></li>`).join('');
+            document.getElementById('detailCareerRoles').innerHTML = data.careerOptions.map(role => `<li class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm"><strong class="text-slate-800 block text-sm mb-1">${role.role}</strong><span class="text-slate-500 text-xs leading-relaxed">${role.desc}</span></li>`).join('');
+            document.getElementById('detailFurtherStudy').innerHTML = data.furtherStudy.map(study => `<li class="flex gap-3 items-start"><i class="ph-fill ph-caret-circle-right text-indigo-400 text-lg mt-0.5 shrink-0"></i><span class="text-slate-700 text-sm font-medium leading-relaxed">${study}</span></li>`).join('');
+
+            // Tab 4: Tech & License
+            document.getElementById('detailTech').innerHTML = data.techStack.map(tech => `<div class="flex gap-3 items-start bg-slate-50 p-3 rounded-xl border border-slate-100"><i class="ph-fill ph-check-circle text-primary text-lg mt-0.5"></i><p class="text-slate-700 text-sm leading-relaxed">${tech}</p></div>`).join('');
+            document.getElementById('detailLicense').innerHTML = data.license;
+
+            // Tab 5: Salary
+            document.getElementById('salJunior').textContent = data.salary.junior;
+            document.getElementById('salSenior').textContent = data.salary.senior;
+            document.getElementById('salManager').textContent = data.salary.manager;
+            document.getElementById('salTopTier').textContent = data.salary.topTier;
+
+            // Tab 6: Skill Tree, University & TCAS
+            const skillColors = ['blue', 'emerald', 'orange'];
+            document.getElementById('detailSkillTree').innerHTML = data.skillTree.map((group, i) => `
+                <div class="bg-slate-50 rounded-2xl p-5 border border-slate-100">
+                    <h5 class="font-bold text-slate-800 mb-3 text-sm flex items-center gap-2"><i class="ph-fill ph-caret-right text-${skillColors[i % 3]}-500"></i> ${group.category}</h5>
+                    <div class="flex flex-col gap-2">${group.items.map(item => `<span class="text-xs font-semibold text-slate-600 bg-white border border-slate-200 rounded-lg px-3 py-2 shadow-sm">${item}</span>`).join('')}</div>
+                </div>
+            `).join('');
+            document.getElementById('detailUniversities').innerHTML = data.universities.map(u => `<span class="px-4 py-2 rounded-full bg-blue-50 text-blue-700 text-sm font-semibold border border-blue-100 flex items-center gap-2"><i class="ph-fill ph-bank"></i> ${u}</span>`).join('');
+            document.getElementById('detailTcas').innerHTML = data.tcas.map(t => `<span class="px-4 py-2 rounded-full bg-orange-50 text-orange-700 text-sm font-semibold border border-orange-100">${t}</span>`).join('');
+
+            // Tab 7: Portfolio
+            document.getElementById('detailPortfolio').innerHTML = data.portfolio.map(p => `<li class="flex gap-3 items-start"><i class="ph-fill ph-star text-secondary text-xl mt-0.5 shrink-0"></i><span class="text-slate-700 text-sm leading-relaxed">${p}</span></li>`).join('');
+
+            // Tab 8: Future & AI Impact
+            document.getElementById('detailMegaTrend').textContent = data.megaTrend;
+            const aiRiskLabels = ['', 'ต่ำมาก (ปลอดภัยสูง)', 'ต่ำ (มีความเสี่ยงเล็กน้อย)', 'ปานกลาง (ต้องปรับตัว)', 'สูง (ต้องอัปสกิลด่วน)', 'สูงมาก (เสี่ยงตกงาน)'];
+            document.getElementById('detailAiRisk').innerHTML = `
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">ระดับความเสี่ยงที่สายนี้จะถูก AI แทนที่:</span>
+                <div class="flex items-center gap-2 mt-1">
+                    <div class="flex text-lg">${Array.from({length:5}, (_, i) => `<i class="ph-fill ph-star ${i < data.aiImpact.risk ? 'text-orange-500' : 'text-slate-300'}"></i>`).join('')}</div>
+                    <span class="text-slate-700 font-bold text-sm">${aiRiskLabels[data.aiImpact.risk]}</span>
+                </div>
+            `;
+            document.getElementById('detailAiReplaced').textContent = data.aiImpact.replaced;
+            document.getElementById('detailAiAugmented').textContent = data.aiImpact.augmented;
+
+            // Animate In
+            section.classList.remove('hidden');
+            setTimeout(() => { section.classList.remove('opacity-0', 'translate-y-10'); section.classList.add('opacity-100', 'translate-y-0'); }, 10);
+            if (scroll) { window.scrollTo({top: section.getBoundingClientRect().top + window.scrollY - 100, behavior: 'smooth'}); }
+            switchTab('overview');
+        }
+
+        // --- Tabs Navigation (Main View) ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn[data-tab]').forEach(btn => {
+                const isActive = btn.dataset.tab === tabId;
+                btn.classList.toggle('active', isActive);
+            });
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+        }
+
+        // --- Tabs Navigation (Sub Modal) ---
+        function switchSubTab(tabId) {
+            document.querySelectorAll('.sub-tab-btn[data-subtab]').forEach(btn => {
+                const isActive = btn.dataset.subtab === tabId;
+                btn.classList.toggle('active', isActive);
+            });
+            document.querySelectorAll('.sub-tab-content').forEach(c => c.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+        }
+
+        // --- Sub Branch Modal Logic ---
+        function openSubModal(branchId, subId) {
+            const branch = engineeringData.find(b => b.id === branchId);
+            if(!branch) return;
+            const sub = branch.subDisciplines.find(s => s.id === subId);
+            if(!sub) return;
+
+            // Populate Modal Header
+            const modalIcon = document.getElementById('subModalIcon');
+            modalIcon.className = `w-14 h-14 md:w-16 md:h-16 rounded-2xl flex items-center justify-center text-3xl md:text-4xl text-white shadow-lg ${branch.color}`;
+            modalIcon.innerHTML = `<i class="ph-bold ${branch.icon}"></i>`;
+            
+            document.getElementById('subModalTitle').textContent = sub.title;
+            document.getElementById('subModalDesc').textContent = sub.desc;
+
+            // Populate Modal Contents
+            document.getElementById('subContentOverview').textContent = sub.overview;
+            
+            // Populate Sub Prep
+            document.getElementById('subContentPrep').innerHTML = sub.prep.map(p => `
+                <li class="flex items-start gap-3">
+                    <i class="ph-fill ph-barbell text-primary text-lg mt-0.5 shrink-0"></i>
+                    <span class="text-sm leading-relaxed">${p}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('subContentCareer').innerHTML = sub.career.map(c => `<li class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex items-center gap-2 text-sm text-slate-700"><i class="ph-fill ph-check-circle text-primary"></i> ${c}</li>`).join('');
+            document.getElementById('subContentTech').innerHTML = sub.tech.map(t => `<span class="px-3 py-1.5 bg-slate-100 border border-slate-200 text-slate-700 rounded-lg text-xs font-semibold shadow-sm">${t}</span>`).join('');
+            document.getElementById('subContentPortfolio').innerHTML = sub.portfolio.map(p => `<li class="flex items-start gap-3"><i class="ph-fill ph-star text-secondary text-lg mt-0.5 shrink-0"></i><span class="text-sm text-slate-700 leading-relaxed">${p}</span></li>`).join('');
+            
+            // Populate Sub Future & AI Impact (New)
+            document.getElementById('subContentFuture').textContent = sub.future;
+            document.getElementById('subContentAiReplaced').textContent = sub.aiImpact.replaced;
+            document.getElementById('subContentAiAugmented').textContent = sub.aiImpact.augmented;
+
+            switchSubTab('sub-overview');
+
+            // Show Modal
+            const modal = document.getElementById('subBranchModal');
+            const modalContent = document.getElementById('subBranchModalContent');
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            }, 10);
+            
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSubModal() {
+            const modal = document.getElementById('subBranchModal');
+            const modalContent = document.getElementById('subBranchModalContent');
+            
+            modal.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+    </script>
+</body>
+</html>
